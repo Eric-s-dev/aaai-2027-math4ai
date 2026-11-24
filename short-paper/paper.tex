@@ -29,6 +29,9 @@ Suppose \(Y\sim N(x,1)\) and we evaluate reports at the reference mean zero. A d
 \end{align*}
 At tolerance one, a single irrational report covers both marked contacts. Every fixed display misses it. With any positive slack, sufficiently many decimal places suffice to cover both. Theorem~\ref{thm:fixed} explains when this distinction costs information.
 
+Poiani et al.\ (2026, Appendix~F.1) show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, direct observations distinguish all states and even the full set of rational reports loses value.
+
+\newpage
 \paragraph{What is the information value?}
 At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct when \(|f(x)-a|\le\eps\). Fix a reference state \(u\). Its acceptable reports form \(A=[f(u)-\eps,f(u)+\eps]\). A rival is any state at which \(a\) is strictly wrong. Its per-observation Kullback--Leibler divergence from the reference is \(p(x)=(g(x)-g(u))^2/2\). For available reports \(S\subseteq A\), define
 \[
@@ -36,9 +39,6 @@ At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct w
  V(S)=\sup_{a\in S}J(a).
 \]
 A higher score means that even the cheapest rival is harder to distinguish. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
-
-\paragraph{Why can a dense set lose?}
-Poiani et al.\ (2026, Appendix~F.1.1) give a Gaussian example where a finite net misses the best answer, but refinement recovers its value at an interior mean. Appendix~F.1.2 warns that a grid can also discard every locally identifiable answer. Here all states have distinct means and the best rational value is positive. The question is which report accounts for the persistent gap and how to compute its size.
 
 \begin{figure}[!h]
 \centering
