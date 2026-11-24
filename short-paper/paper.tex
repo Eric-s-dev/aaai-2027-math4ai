@@ -108,12 +108,39 @@ It contains \(a\), and \(B\subseteq A\) because \(u\in K\). Every \(b'\in B\) ha
 Otherwise \(h=a+\eps\) and \(\ell=a-\eps\). Choose finite \(s\) with \(t<s<J(a)\). The relatively open set \(\{p<s\}\) contains \(K\), and \(a\) is correct throughout it. A point attaining \(h\) on \(K\) therefore has a neighborhood on which \(f\le h\); a point attaining \(\ell\) has one on which \(f\ge\ell\). Thus \(h\in H\), \(\ell\in L\), and \(a\in M_\eps\). In either case the enlarged set achieves at least \(t\). Taking all finite thresholds gives the claim, including \(J(a)=+\infty\); zero values require no approximation.
 \end{proof}
 
-\section{Which midpoints are indispensable?}
-An observation channel may happen to give a listed midpoint a poor score. The design question is whether that midpoint can be dropped \emph{before} we know the channel. Fix rational \(u\), rational \(\eps>0\), and a nonconstant \(f\in\Q[x]\). Let
+\section{Does my channel need this midpoint?}
+\label{sec:fixed}
+Suppose the sensor is already known. A peak and a trough can force a report, but their targets alone do not tell us how easily their states can be distinguished. There is a direct test for a strict loss of value.
+
+Assume from here on that \(f\in\Q[x]\), \(u\in\Q\) and \(\eps\in\Q\). Write \(D=A\cap\Q\) and \(P=M_\eps\setminus\Q\). Every \(a\in P\) is interior to \(A\), whose endpoints are rational. Compute the cheapest state on each of the two band edges:
 \[
- D=A\cap\Q,\qquad P=M_\eps\setminus\Q .
+ c_{\pm}(a)=\min_{x:\, f(x)=a\pm\eps} p(x),\qquad
+ R(a)=\max\{c_+(a),c_-(a)\}.
 \]
-To find \(P\), evaluate \(f\) at its interior local extrema and its one-sided endpoint extrema. Match each peak value \(h\) to a trough value \(h-2\eps\). Keep the midpoint \(h-\eps\) if it belongs to \(A\) and is irrational. For degree \(d\), there are at most \(d+1\) state locations to inspect, and all values on the list are algebraic.
+The minimum ranges over \emph{all} roots on the edge. A single cheap root suffices to refute a rounded report.
+
+\noindent\textbf{Fixed-channel criterion.}
+The restriction to \(D\) loses value if and only if some \(a\in P\) satisfies \(J(a)>R(a)\). In that case \(a\) is unique, and
+\[
+                 V(A)=J(a),\qquad V(D)=R(a).
+\]
+Thus testing a finite list of fixed reports also gives the exact value attainable by rounded reports whenever there is a loss.
+
+\begin{proof}
+Every report \(z<a\) is wrong at a cheapest upper-edge state, so \(J(z)\le c_+(a)\). As \(z\) increases to \(a\),
+\[
+       J(z)\longrightarrow \min\{J(a),c_+(a)\}.
+\]
+For the upper bound, each strictly wrong state for \(a\) stays wrong for nearby \(z\). For the lower bound, suppose reports \(z_n\uparrow a\) have wrong states with scores at most \(t<\min\{J(a),c_+(a)\}\). Such states cannot fall below the band at \(z_n\), since they would then also be wrong at \(a\). By compactness a subsequence converges to \(x\) with \(f(x)\ge a+\eps\) and \(p(x)\le t\). Strict inequality in the target contradicts \(t<J(a)\); equality contradicts \(t<c_+(a)\). The right-hand limit follows the same way with \(c_-(a)\).
+
+If \(J(a)>R(a)\), every other real report scores at most \(R(a)\), and a rational sequence from the better side approaches that value. Conversely, if \(V(D)<V(A)\), Theorem~\ref{thm:cover} and finiteness of \(P\) give a candidate \(a\) with \(J(a)>V(D)\). Both one-sided limits are at most \(V(D)\) by rational density, so both edge costs are at most \(V(D)\). The first direction now applies, including when \(J(a)=+\infty\).
+\end{proof}
+
+\paragraph{Same target, different sensor.}
+At tolerance one, the example in Section~2 has \(P=\{b\}\): the stationary points are \(0,-2/9,-r,r\), and the only irrational extremal values are \(b\pm1\). For the original channel, both edge costs are zero, giving \(V(D)=0\). Now keep \(f,u,\eps\) fixed and use the mean \(g_1(x)=x(x-1)\). State \(1\) is wrong for \(b\) and has zero information, so \(J(b)=0\). The rational report \(-1/2\) strictly covers the targets of both zeros of \(g_1\), namely \(0,-1\). Its score is positive by compactness and finite because \(r\) is wrong. This time \(V(D)=V(A)>0\). The same symbolic midpoint is essential for the first sensor and dispensable for the second.
+
+\section{Which midpoints are indispensable?}
+Now suppose the output format must be fixed before the sensor is selected. Which of the entries in \(P\) can safely be dropped? To find \(P\), evaluate \(f\) at its interior local extrema and its one-sided endpoint extrema. Match each peak value \(h\) to a trough value \(h-2\eps\). Keep the midpoint \(h-\eps\) if it belongs to \(A\) and is irrational. For degree \(d\), there are at most \(d+1\) state locations to inspect, and all values on the list are algebraic.
 
 \begin{theorem}[Necessity]\label{thm:converse}
 For a set of extra reports \(S\subseteq A\), the following statements are equivalent.
@@ -140,28 +167,8 @@ Replace \(v,w\) in \(kq\) by nearby rational numbers, leaving the factor \(x-u\)
 
 The witnessing channel can change with the omitted midpoint and with \(\eta\). In particular this is a smallest list for a guarantee across channels. For a specified channel, some entries may be unnecessary. The degree bound concerns the mean function; its coefficients have no prescribed magnitude or precision bound.
 
-\section{Reading the list in the example}
-For the example in Section~2, the interior stationary points are \(0,-2/9,-r,r\). Only \(-r,r\) have irrational target values. At a rational tolerance, a pair with an irrational midpoint must have two irrational values, so the only possible pair is \(b-1,b+1\). This proves that one is the only bad rational tolerance. At one, keeping \(b\) restores the full score.
-
-\paragraph{What the equality is worth.}
-The behavior on either side of one is quite different (Table~\ref{tab:regimes}). If \(\eps<1\), every report misses at least one of \(-r,r\). If \(\eps>1\), all reports sufficiently close to \(b\) cover the three zero-information targets strictly. These reports have positive score by the compactness argument of Section~2.
-
-\begin{table}[ht]
-\centering
-\caption{Static values in this example for all real tolerances, with \(D=A\cap\Q\) and \(\eps_*=1+b/2\).}
-\label{tab:regimes}
-\begin{tabular}{@{}lcc@{}}\toprule
-Tolerance & \(V(D)\) & \(V(A)\)\\\midrule
-\(0<\eps<1\) & 0 & 0\\
-\(\eps=1\) & 0 & \(J(b)>0\) (finite)\\
-\(1<\eps<\eps_*\) & \multicolumn{2}{c}{equal, positive and finite}\\
-\(\eps=\eps_*\) & positive and finite & \(+\infty\)\\
-\(\eps>\eps_*\) & \(+\infty\) & \(+\infty\)\\\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Why the word rational matters.}
-The global target range is \([-1,b+1]\). This follows by evaluating \(f\) at its endpoints and stationary points, with \(0<f(-2/9)<1\). The local minima have values \(-1,0,b-1\); every local maximum except \(b+1\) is at most one. Thus the only maximum--minimum gap \emph{larger} than two is \((b+1)-(-1)\). For \(1<\eps<\eps_*\), Theorem~\ref{thm:cover} gives equality, and every band misses some target, so both values are finite. At the irrational tolerance \(\eps_*\) the unique band covering the entire range has center \(b/2\). Its score is infinite. Every rational answer still has a wrong state and hence a score at most \(\max_I p\). Above \(\eps_*\) an interval of centers covers the entire range. Only the finite positive gap at tolerance one occurs with rational input tolerance.
+\paragraph{How often can this happen?}
+The list is empty unless two extremal values differ by exactly \(2\eps\). In the running example, only \(b\pm1\) are irrational extremal values. At a rational tolerance, a midpoint can be irrational only if both extremal values are irrational. Thus one is the only positive rational tolerance that loses value with the original sensor. Exact closed tolerances matter here: if an application allows even \(\rho>0\) additional error, any rational report within \(\rho\) of an original report covers every state that report covered.
 
 \paragraph{Several channels.}
 For continuous Gaussian mean functions \(g_j\) with variance \(s_j>0\), cost \(c_j>0\), and budget fractions \(\lambda_j\ge0\) summing to one, take
