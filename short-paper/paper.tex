@@ -95,22 +95,18 @@ For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at whi
 \end{align*}
 Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnothing\}\). On \(K_t\) a target span greater than \(2\eps\) excludes every center. At equality only the midpoint survives. For a fixed missing midpoint \(a\), the cheapest such pair costs \(R(a)\).
 
-\paragraph{Computing the test.}
-For nonconstant polynomial \(p\), the band-edge roots delimit the wrong intervals. Compute \(J(a)\) by minimizing \(p\) on their closures, checking endpoints and stationary points.
+For polynomial \(p\), compute \(J(a)\) by minimizing \(p\) on the closures of the wrong intervals cut out by the band-edge roots.
 
-\paragraph{How much can a safe display cost?}
-For a finite display and a finite table of closed intervals, each intersecting pair of rows (including self-pairs) must share a display value to preserve both tests.
-
-Between adjacent display values \(d<e\), let \(\alpha\) be the largest row right endpoint strictly inside the gap (default \(d\)), and \(\beta\) the smallest row left endpoint there (default \(e\)). Rows ending in the gap contain \(d\), and rows starting there contain \(e\). The pairwise check gives \(\alpha<\beta\), since otherwise two rows overlap only inside the gap. A safe monotone display fixing \(d,e\) must show \(d\) through \(\alpha\) and \(e\) from \(\beta\) onward. In between, either value preserves every row the reading passes.
-
-Use nearest rounding in this free interval and saturate outside the display range. The smallest worst-case excess absolute error over nearest rounding at the same reading is then
+\paragraph{Where should one extra display value go?}
+For a finite table of closed acceptance intervals, assume every intersecting pair of rows, including self-pairs, shares a display value. Between adjacent display values \(d<e\), let \(\alpha\) be the largest row end strictly inside the gap (default \(d\)), and \(\beta\) the smallest row start there (default \(e\)). Rows ending there contain \(d\), and rows starting there contain \(e\). The pairwise check forces \(\alpha<\beta\). A safe monotone display fixing \(d,e\) must round down through \(\alpha\) and up from \(\beta\). In between, either output is valid, so use nearest rounding. With \(m=(d+e)/2\), the worst excess absolute error over nearest rounding at the same reading is
 \[
-        2\,\mathrm{dist}\bigl(m,[\alpha,\beta]\bigr),
-        \qquad m=(d+e)/2 .
+ F(d,e)=2\max\{0,\alpha-m,m-\beta\}.
 \]
-Indeed, when forced to use the farther value at \(x\), the extra error is \(2|x-m|\), largest at \(\alpha\) if \(m<\alpha\), or at \(\beta\) if \(m>\beta\). Take the maximum over gaps for the whole table. It vanishes exactly when every midpoint is an allowed switch, even if a tie must be resolved differently.
+Choosing the farther value at \(x\) costs \(2|x-m|\) extra. The table pays the largest gap cost.
 
-For display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), the second midpoint \(1.5\) moves to \(1.8\). At \(1.8\) the display must still show \(1\), costing \(0.8-0.2=0.6\) extra, the worst case. In EBU Tech~3341 (Table~1, cases~1--14) the loudness endpoints are displayable, so the extra cost is zero.
+After adding \(z\), compare both rules on the \emph{enlarged} display. For an insertion in \((d,e)\), replace \(F(d,e)\) by \(\max\{F(d,z),F(z,e)\}\). Other gaps keep their costs, so only splitting a unique worst gap can improve the table. Between consecutive row endpoints, the two new costs are maxima of affine terms in \(z\) with slopes \(0,\pm1\). Test the row endpoints themselves (a displayable endpoint drops its constraint) and any interior crossing of the largest rising and falling terms. Together with keeping the original display, these candidates attain the minimum.
+
+With display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), the cost is \(0.6\) at \(1.8\). Adding any \(z\in[1.6,1.8]\) reduces it to zero. The midpoint of \(z\) and \(2\) is then at least \(1.8\), and \(z\) itself is accepted by both rows. EBU Tech~3341 (Table~1, cases~1--14) already has displayable loudness endpoints and costs zero without an extra value.
 
 \clearpage
 \section{One target under different sensors}
