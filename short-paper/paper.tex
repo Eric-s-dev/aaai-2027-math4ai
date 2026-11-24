@@ -18,7 +18,7 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-How many decimal places suffice to report a target within a prescribed tolerance? Even with direct Gaussian observations, every decimal precision can miss the same optimal answer. In our example its information value is \(0.485\), while all rational reports together attain a supremum of only \(0.315\). Two states accept just one common report. Giving their bands any positive slack admits a decimal, so refining the display and tightening the tolerance have different limiting values. We give an exact criterion for a known sensor and show that, on a display restricted to tenths, the loss exceeds \(31\%\) across simultaneous perturbations of the target, sensor and tolerance.
+How many decimal places suffice to report a target within a prescribed tolerance? Even with direct Gaussian observations, every decimal precision can miss the same optimal answer. In our example its information value is about \(0.485\), while the supremum over all rational reports is about \(0.315\). Two states accept just one common report. Giving their bands any positive slack admits a decimal, so refining the display and tightening the tolerance have different limiting values. We give an exact criterion for a known sensor and show that, on a display restricted to tenths, the loss exceeds \(31\%\) across simultaneous perturbations of the target, sensor and tolerance.
 \end{abstract}
 
 \section{Which limit comes first?}
@@ -128,25 +128,20 @@ At costs below \(r^2/2\) the target span is less than two. At \(r^2/2\) the two 
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
 \newpage
+\paragraph{Which perturbations preserve the loss?}
+Return to direct observations \(g(x)=x\). Write the target as its even and odd parts \(E+O\) and replace it by \(aE+O\), for any rational \(0<a\le1\), at tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
+\[
+     a(f-b)+(1-a)O .
+\]
+Both terms being averaged lie in \([-1,1]\): the original band covers this interval of states, and \(O=3y-4y^3\) with \(y=x^3\in[-1,1]\). Hence \(ab\) still scores at least \(s^2/2\). This family preserves the edge separation by construction. Under unrestricted rescaling \(\lambda f\), only finitely many positive scales can keep any extremal gap equal to two.
+
 \paragraph{How much extra tolerance does a display need?}
-Fix a finite display \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). For \(\rho<d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(r^2/2\). At \(d\), a nearest value covers the entire old band and scores at least \(s^2/2\).
+For a display restricted to tenths, the two edges can move independently. First take the original target and a fixed display \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). For \(\rho<d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(r^2/2\). At \(d\), a nearest value covers the entire old band and scores at least \(s^2/2\).
 For tenths, \(d=0.5-b\simeq0.02753\). Suppose the target changes by at most \(0.005\) uniformly and the tolerance is anywhere in \([1.01,1.02]\). The center \(b\) still covers \([-s,s]\). Each tenth still fails at \(r\) or \(-r\): its error there is at least \(1+d-0.005>1.02\). Even if the sensor also changes, with \(|g(x)-g(0)-x|\le0.01\) throughout, the relative information loss exceeds
 \[
   1-\left(\frac{0.794+0.01}{0.984-0.01}\right)^2 > 31\% ,
 \]
-since \(r<0.794\) and \(s>0.984\). All three perturbations can occur together.
-
-\paragraph{When the rational value falls to zero.}
-Return to the original target and tolerance one. Take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule reports or abstains. Require the probability of a wrong report to be at most \(0<\delta\le1/2\) at every state. Write \(\pi_n(S)\) for the best reporting probability at zero using answers in \(S\).
-
-The states \(-r,0,r\) have identical laws. Reports below \(b\) are wrong at \(r\), and reports above \(b\) at \(-r\). Each event therefore has probability at most \(\delta\) at zero. Without \(b\) the reporting probability is at most \(2\delta\). To attain it, issue \(0\) and \(1\) with probability \(\delta\) each and otherwise abstain. Their bands cover the target range \([-1,b+1]\), so at most one is wrong at any state.
-
-With \(b\) available, \(\gamma=J(b)>0\) since the wrong-state closure \([s,1]\) misses the zeros of \(g\). Issue \(b\) if \(|\bar Y|\le\sqrt{\gamma/2}\) and otherwise abstain. Wrong means have magnitude at least \(\sqrt{2\gamma}\). Gaussian tails bound wrong reporting by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). At 5\% error,
-\begin{align*}
- \pi_n(D)&=0.10 &&\text{for every }n,\\
- \pi_n(D\cup\{b\})&\ge0.95 &&\text{for }n\ge (4/\gamma)\log 40 .
-\end{align*}
-With \(b\), power tends to one.
+since \(r<0.794\) and \(s>0.984\). Thus an exact contact is needed for a strict loss over all rationals, while a fixed decimal grid leaves room for both contacts to move.
 
 \clearpage
 \section{If the sensor is chosen later}
@@ -173,15 +168,13 @@ where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge 
 
 The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. Section~3 already gives a strict loss with a linear mean.
 
-\paragraph{How special is the target?}
-Write the target in Figure~\ref{fig:band} as its even and odd parts \(E+O\). Replace it by \(aE+O\) for any rational \(0<a\le1\), keeping direct observations and tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
-\[
-     a(f-b)+(1-a)O .
-\]
-Both terms being averaged lie in \([-1,1]\): the original band covers this interval of states, and \(O=3y-4y^3\) with \(y=x^3\in[-1,1]\). Hence \(ab\) still scores at least \(s^2/2\). This family preserves the edge separation by construction. Under unrestricted rescaling \(\lambda f\), only finitely many positive scales can keep any extremal gap equal to two.
+\paragraph{What can one missing answer cost after sampling?}
+Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and the reference now have identical laws. Allow abstention and require the probability of a wrong report at each state to be at most \(\delta\le1/2\). Reports below \(b\) are wrong at \(r\); reports above it are wrong at \(-r\). Each event has probability at most \(\delta\) at zero. Omitting \(b\) thus caps reporting at zero at \(2\delta\), for every sample size. To attain the cap, issue \(0\) and \(1\) with probability \(\delta\) each, otherwise abstain. Their bands cover the target range.
 
-\paragraph{Where the distinction matters.}
-Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Paruchuri and Chatterjee (2023) also allow the center to be chosen from a discretized output set and minimize the resulting worst-case radius. Here the radius is fixed by the reporting requirement. We ask at what information cost a dense output set first fails to supply a center. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For this target, \(\eps=1\) is the only positive rational tolerance at which any sensor can exhibit a loss.
+With \(b\) available, \(\gamma=J(b)>0\) since \([s,1]\) misses the zeros of \(g\). Issue \(b\) if \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Every wrong mean has magnitude at least \(\sqrt{2\gamma}\). Gaussian tails bound wrong reporting by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). At 5\% error, keeping \(b\) raises reporting at zero from a ceiling of \(0.10\) to at least \(0.95\) once \(n\ge(4/\gamma)\log 40\).
+
+\paragraph{Which answers must be kept?}
+Optimal recovery uses pairs of hard-to-distinguish states (Donoho, 1994). Paruchuri and Chatterjee (2023) minimize the covering radius with a restricted center. Here the radius is prescribed. Only half-differences of extremal values can be exceptional tolerances. At such a tolerance, a missing midpoint matters for a known sensor precisely when the least cost of a strictly wrong rival exceeds both edge costs.
 
 \section*{AI Use Statement}
 OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. Model reviewers suggested the degree lower bound and the sharp reporting probability, and checked the tolerance argument.
