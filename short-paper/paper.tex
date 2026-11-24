@@ -93,17 +93,17 @@ For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at whi
  V(D)&=\min\!\left\{V(A),\
            \inf_{\Delta=2\eps,\, m\notin\Q} w\right\}.
 \end{align*}
-An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at which \(B_t\cap S\) is empty: below \(V(S)\) some report scores above \(t\), and above \(V(S)\) none is correct on \(K_t\). The extreme targets on \(K_t\) rule out every center if their distance exceeds \(2\eps\). At equality their midpoint is the only center. At a fixed missing midpoint the cheapest such pair has cost \(R(a)\).
+Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnothing\}\). On \(K_t\) a target span greater than \(2\eps\) excludes every center. At equality only the midpoint survives. For a fixed missing midpoint \(a\), the cheapest such pair costs \(R(a)\).
 
 \paragraph{Computing the test.}
-For nonconstant polynomial \(p\), the edge roots split \(I\) into valid and strictly wrong intervals. To find \(J(a)\), minimize \(p\) on the closure of each wrong interval using its endpoints and interior stationary points. In Figure~\ref{fig:band}, \(\pm r\) enter the edge test but lie outside these closures.
+For nonconstant polynomial \(p\), the band-edge roots delimit the wrong intervals. Compute \(J(a)\) by minimizing \(p\) on their closures, checking endpoints and stationary points.
 
 \paragraph{How much can a safe display cost?}
-Consider a finite display and a finite table of closed acceptance intervals. First check that every intersecting pair of rows, including self-pairs, shares a display value. Otherwise some reading cannot retain all the tests it passes.
+For a finite display and a finite table of closed intervals, each intersecting pair of rows (including self-pairs) must share a display value to preserve both tests.
 
 Between adjacent display values \(d<e\), let \(\alpha\) be the largest row right endpoint strictly inside the gap (default \(d\)), and \(\beta\) the smallest row left endpoint there (default \(e\)). Rows ending in the gap contain \(d\), and rows starting there contain \(e\). The pairwise check gives \(\alpha<\beta\), since otherwise two rows overlap only inside the gap. A safe monotone display fixing \(d,e\) must show \(d\) through \(\alpha\) and \(e\) from \(\beta\) onward. In between, either value preserves every row the reading passes.
 
-Use nearest rounding in this free interval and saturate outside the display range. Compared with nearest rounding at the same reading, the least possible worst-case increase in absolute error in this gap is
+Use nearest rounding in this free interval and saturate outside the display range. The smallest worst-case excess absolute error over nearest rounding at the same reading is then
 \[
         2\,\mathrm{dist}\bigl(m,[\alpha,\beta]\bigr),
         \qquad m=(d+e)/2 .
