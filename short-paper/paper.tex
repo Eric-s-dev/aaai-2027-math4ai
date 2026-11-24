@@ -18,7 +18,7 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-A Gaussian mean is observed and a scalar target must be reported within a prescribed tolerance. In one example, tightening the tolerance before adding decimal places gives information value \(0.315\); reversing the limits gives \(0.485\). Two states explain the difference: only one report covers both at the prescribed tolerance, and it is irrational. For a known sensor we characterize exactly when such a report is worth keeping and how much information it saves. With a fixed display, the distance to its nearest value gives the least tolerance increase needed to recover that information.
+A Gaussian mean is observed and a scalar target must be reported within a prescribed tolerance. In one example, tightening the tolerance before adding decimal places gives information value \(0.315\); reversing the limits gives \(0.485\). Two states explain the difference: only one report covers both at the prescribed tolerance, and it is irrational. For a known sensor we characterize when such a report is worth keeping and how much information it saves. For reports restricted to tenths, the loss exceeds \(31\%\) throughout an explicit range of perturbations to the target, sensor and tolerance.
 \end{abstract}
 
 \section{Which limit comes first?}
@@ -27,7 +27,7 @@ Suppose \(Y\sim N(x,1)\) and we evaluate reports at the reference mean zero. A d
  \lim_{m\to\infty}\lim_{\rho\downarrow0}W_m(\rho)&\simeq0.315 &&\text{(tighten first)},\\
  \lim_{\rho\downarrow0}\lim_{m\to\infty}W_m(\rho)&\simeq0.485 &&\text{(refine first)}.
 \end{align*}
-At tolerance one, a single irrational report covers both marked contacts. Every fixed display misses it. With any positive slack, sufficiently many decimal places suffice to cover both. Theorem~\ref{thm:fixed} explains when this distinction costs information.
+At tolerance one, a single irrational report covers both marked contacts. Every decimal grid misses it. With any positive slack, sufficiently many decimal places suffice to cover both. Theorem~\ref{thm:fixed} explains when this distinction costs information.
 
 Poiani et al.\ (2026, Appendix~F.1) show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, direct observations distinguish all states and even the full set of rational reports loses value.
 
