@@ -18,16 +18,18 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-A Gaussian mean is observed and a scalar target must be reported within a prescribed tolerance. In one example, tightening the tolerance before adding decimal places gives information value \(0.315\); reversing the limits gives \(0.485\). Two states explain the difference: only one report covers both at the prescribed tolerance, and it is irrational. For a known sensor we characterize when such a report is worth keeping and how much information it saves. For reports restricted to tenths, the loss exceeds \(31\%\) throughout an explicit range of perturbations to the target, sensor and tolerance.
+How many decimal places suffice to report a target within a prescribed tolerance? Even with direct Gaussian observations, every decimal precision can miss the same optimal answer. In our example its information value is \(0.485\), while all rational reports together attain a supremum of only \(0.315\). Two states accept just one common report. Giving their bands any positive slack admits a decimal, so refining the display and tightening the tolerance have different limiting values. We give an exact criterion for a known sensor and show that, on a display restricted to tenths, the loss exceeds \(31\%\) across simultaneous perturbations of the target, sensor and tolerance.
 \end{abstract}
 
 \section{Which limit comes first?}
-Suppose \(Y\sim N(x,1)\) and we evaluate reports at the reference mean zero. A decimal display has two adjustable quantities: the number of places \(m\) and the extra tolerance \(\rho\) above a prescribed error of one. Let \(W_m(\rho)\) be the best information value with reports in \(10^{-m}\mathbb Z\) at tolerance \(1+\rho\). For the target in Figure~\ref{fig:band},
+Two possible states in Figure~\ref{fig:band} have target values \(b-1\) and \(b+1\), where \(b\) is irrational. Which decimal can be within one unit of both? The two acceptance intervals meet only at \(b\). Allow an extra \(\rho>0\) and their intersection opens to \([b-\rho,b+\rho]\). A sufficiently fine decimal now fits.
+
+To see what that one answer is worth, observe \(Y\sim N(x,1)\) at reference mean zero. A report's score is the cost of its cheapest strictly wrong rival. Let \(W_m(\rho)\) be the best score with \(m\) decimal places (grid \(10^{-m}\mathbb Z\)) and tolerance \(1+\rho\). For this target,
 \begin{align*}
  \lim_{m\to\infty}\lim_{\rho\downarrow0}W_m(\rho)&\simeq0.315 &&\text{(tighten first)},\\
  \lim_{\rho\downarrow0}\lim_{m\to\infty}W_m(\rho)&\simeq0.485 &&\text{(refine first)}.
 \end{align*}
-At tolerance one, a single irrational report covers both marked contacts. Every decimal grid misses it. With any positive slack, sufficiently many decimal places suffice to cover both. Theorem~\ref{thm:fixed} explains when this distinction costs information.
+Rounding \(b\) exposes one of the two contacts. Keeping \(b\) forces the nearest rival farther from zero.
 
 Poiani et al.\ (2026, Appendix~F.1) show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, direct observations distinguish all states and even the full set of rational reports loses value.
 
@@ -57,7 +59,7 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \node[left] at (-1,{\bb-1}) {\(b-1\)};
 \node[above] at (-.33,.45) {\(f(x)\)};
 \end{tikzpicture}
-\caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Moving the band left immediately excludes \(r\). Moving it right excludes \(-r\).}
+\caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Lowering the band excludes \(r\); raising it excludes \(-r\). The two distances from zero, \(r\) and \(s\), give the two information values \(r^2/2\) and \(s^2/2\).}
 \label{fig:band}
 \end{figure}
 
@@ -65,12 +67,12 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \section{A test for a known sensor}
 Assume \(f\) is a nonconstant rational polynomial, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
 
-Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
+Which reports could play the role of \(b\)? Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
 \[
  c_\pm(a)=\min_{f(x)=a\pm\eps}p(x),\quad
  R(a)=\max\{c_+(a),c_-(a)\}.
 \]
-Each minimum runs over \emph{all} roots on its edge, including points where the target crosses the edge.
+Each minimum includes crossings as well as touches. Moving the report down exposes the upper edge; moving it up exposes the lower. The better direction explains the maximum in \(R\).
 
 \begin{theorem}[Fixed-sensor criterion]\label{thm:fixed}
 \(V(D)<V(A)\) if and only if some \(a\in P\) satisfies \(R(a)<J(a)\). This \(a\) is unique. Keeping it gives \(V(A)=J(a)\). Omitting it leaves
@@ -101,10 +103,10 @@ where \(U(e-)\) is the left limit and an empty minimum is infinite. Compactness 
 
 Suppose \(L=U(e-)<U(e)\). A pair of cost \(L\) spans exactly \(2e\). For \(L\le t<U(e)\) this pair spans the full range on \(K_t\), so its midpoint \(b\) alone covers \(K_t\). If \(b\) is irrational, the rational value is \(L\): below \(L\) the feasible interval has positive length and contains a decimal; above \(L\) every other report fails at one contact.
 
-This proves the two limits on page one. At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. Section~3 evaluates \(L\) and \(U(e)\) in the example.
+For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels: \(L=R(b)\) and \(U(e)=J(b)\). At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. In Figure~\ref{fig:band}, these levels are the contact cost \(r^2/2\) and the crossing cost \(s^2/2\).
 
 \paragraph{A three-row display.}
-A finite acceptance table asks for a monotone rounding rule that fixes display values and preserves every row a reading passes. Measure extra absolute error against nearest rounding on the final display. With old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), the best single addition, \(15\), leaves excess one on both sides. Adding \(16,17\) together gives zero: even the undisplayed end \(8\) can round to \(0\) in a tie. More generally, if each intersecting pair of rows (including self-pairs) shares an old value, an optimal design needs at most two freely chosen locations per old gap; all other additions can sit on row endpoints. The supplement gives the algorithm and proof.
+If the display itself can be redesigned, a finite table gives a related question. A monotone rounding rule must fix display values and keep a reading in every row it passes. Measure extra absolute error against nearest rounding on the final display. With old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), the best single addition, \(15\), leaves excess one on both sides. Adding \(16,17\) together gives zero: even the undisplayed end \(8\) can round to \(0\) in a tie. More generally, if each intersecting pair of rows (including self-pairs) shares an old value, an optimal design needs at most two freely chosen locations per old gap; all other additions can sit on row endpoints. The supplement gives the algorithm and proof.
 
 \clearpage
 \section{One target under different sensors}
