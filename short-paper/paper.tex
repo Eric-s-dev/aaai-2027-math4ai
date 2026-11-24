@@ -1,8 +1,9 @@
+% !TeX root = paper.tex
 \documentclass[twoside,letterpaper]{article}
 \usepackage[preprint]{aistats2027}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
-\usepackage{balance,booktabs}
+\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
@@ -12,19 +13,19 @@
 \definecolor{contact}{RGB}{155,59,25}
 \begin{document}
 \raggedbottom
-\runningtitle{One Bad Rational Tolerance}
+\runningtitle{Which Answers Must Be Kept Exactly?}
 \twocolumn[
-\aistatstitle{One Bad Rational Tolerance}
+\aistatstitle{Which Answers Must Be Kept Exactly?}
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-In a one-channel Gaussian experiment with integer polynomial data, every rational answer can have zero information value while one irrational answer has positive value. In our example this happens at tolerance one. At every other positive rational tolerance, rational answers recover the full supremum. For a scalar polynomial target, the possible exceptions can be read from its graph. List the pairs of local maximum and minimum values that differ by exactly twice the tolerance. Adding their midpoints to any dense answer set preserves the optimal static information value for every observation allocation.
+Can we round a report to arbitrarily many decimal places without losing the evidence for it? In a single Gaussian experiment with integer polynomial data, one irrational report has positive information value and every rational report has value zero. We characterize the reports that must be kept exactly when only the target and tolerance are known. For a rational polynomial target on an interval, pair each local maximum value with each local minimum value exactly twice the tolerance below it. Keep the admissible irrational midpoints. Adding these reports to the rationals preserves the optimal static value for every continuous Gaussian mean function. Each entry is indispensable: for any omitted midpoint, a rational cubic mean can give it score at least one and every other report arbitrarily small score. The same list works across observation allocations.
 \end{abstract}
 
-
-
 \section{Which answers can be rounded?}
-Imagine reporting a number to ten decimal places. If an extra digit changes which answer is best, one might still expect its value to approach the optimum as the number of digits grows. We give a Gaussian experiment in which even the supremum over \emph{all rational reports} is zero. One real report has positive value. The same experiment also tells us when this can happen.
+An estimate usually comes with two precisions. The scientific tolerance specifies how far the report may be from the target. The number of digits in the report specifies which answers are available. Making this second precision arbitrarily fine can still destroy all the evidence for an answer. Figure~\ref{fig:band} shows the simplest way to see why: two states have identical observations, and their acceptable reports touch at a single number.
+
+We ask which reports should be stored symbolically if the target is known before the observation channel is chosen. There is an exact answer for scalar polynomial targets. Theorem~\ref{thm:cover} gives a finite list. Theorem~\ref{thm:converse} shows why deleting even one entry can be costly.
 
 \paragraph{What a report is worth.}
 A hidden state \(x\in I=[-1,1]\) determines two quantities. We observe a draw from \(N(g(x),1)\) and want to report the scalar \(f(x)\) to within \(\eps>0\). At a fixed reference state \(u\), every answer in \(A=[f(u)-\eps,f(u)+\eps]\) is correct. How hard would it be to distinguish \(u\) from a state at which a chosen answer \(a\) is wrong? The per-observation Kullback--Leibler divergence between their laws is \(p(x)=(g(x)-g(u))^2/2\). The least divergence over those rival states gives the static score
@@ -62,7 +63,7 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \node[below] at (-1,0) {\(-1\)}; \node[below] at (.47247,0) {\(b\)};
 \node[below] at (1,0) {\(1\)}; \node[above] at (-.5,.13) {\(J(a)\)};
 \end{tikzpicture}
-\caption{Top: answer \(b\) covers all three zero-information states. Its tolerance band touches the target from above at \(r\) and from below at \(-r\). Bottom: shifting the band either way uncovers one of them. The open circle excludes \(b\) from the zero line; the dot shows its positive value (vertical scale schematic). Here \(r=2^{-1/3}\) and \(b=3r^2/4\).}
+\caption{At tolerance one, the band centered at \(b\) covers the targets of all three marked states, which have the same observation law. Moving the band left uncovers \(r\); moving it right uncovers \(-r\). Below, the open circle marks the missing point on the zero line. The dot indicates its positive score (height schematic).}
 \label{fig:band}
 \end{figure}
 
@@ -77,16 +78,12 @@ Take \(u=0\) and the following pair of polynomials:
 \end{align*}
 The target derivative factors as \(f'(x)=(2+9x)g(x)\). Put \(r=2^{-1/3}\) and \(b=3r^2/4\). Then \(0<b<1\) and \(b\) is irrational. The three states \(-r,0,r\) have the same observation law, yet their targets are \(b-1,0,b+1\), respectively.
 
-
-
 At tolerance one the two outer states have acceptable answer intervals \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). Every \(a<b\) is wrong at \(r\), and every \(a>b\) is wrong at \(-r\). Hence \(J(a)=0\) in both cases.
 
 Why does \(b\) actually have positive value? Sharing an answer at the three zeros alone would allow wrong states to approach a zero. Here \(f\) has a strict local minimum at \(-r\) and a strict local maximum at \(r\), by the sign of \(f'\). Near each contact, the target stays in the band of Figure~\ref{fig:band}. At zero it lies strictly inside. The closure of the wrong states thus misses every zero of \(g\), and it is nonempty since \(f(1)=-1<b-1\). The continuous function \(g^2/2\) has a strictly positive minimum on this compact closure. Consequently,
 \[
  V(A\cap\Q)=0<J(b)=V(A)<\infty .
 \]
-
-
 
 \section{When two extrema pin an answer}
 An information threshold turns the question into interval geometry. Fix a report that achieves a positive score and take a threshold strictly below it. Every state cheap enough to confuse with the reference must accept the report. If the targets of these states fit inside a band with room to spare, the band can move a little and a dense set supplies another center. If the band fits exactly, its center is forced. The next result identifies that center using the target alone.
@@ -97,7 +94,7 @@ Let \(f\) be a nonconstant polynomial, and write \(H\) and \(L\) for its sets of
 \]
 Each member is the midpoint of a maximum value and a minimum value exactly \(2\eps\) apart. The extrema may occur in either spatial order.
 
-\begin{theorem}
+\begin{theorem}[Sufficiency]\label{thm:cover}
 If \(D\subseteq A\) is dense in \(A\), then \(V(D\cup M_\eps)=V(A)\) for every continuous \(p\ge0\) with \(p(u)=0\).
 \end{theorem}
 
@@ -111,17 +108,40 @@ It contains \(a\), and \(B\subseteq A\) because \(u\in K\). Every \(b'\in B\) ha
 Otherwise \(h=a+\eps\) and \(\ell=a-\eps\). Choose finite \(s\) with \(t<s<J(a)\). The relatively open set \(\{p<s\}\) contains \(K\), and \(a\) is correct throughout it. A point attaining \(h\) on \(K\) therefore has a neighborhood on which \(f\le h\); a point attaining \(\ell\) has one on which \(f\ge\ell\). Thus \(h\in H\), \(\ell\in L\), and \(a\in M_\eps\). In either case the enlarged set achieves at least \(t\). Taking all finite thresholds gives the claim, including \(J(a)=+\infty\); zero values require no approximation.
 \end{proof}
 
-The strict gap \(t<J(a)\) matters twice. Compactness makes the two extreme values attainable on \(K\). The open set at the higher threshold \(s\) makes the attaining points extrema of \(f\) on the original state space. Without this second step they would only be extrema on a sublevel set depending on the observations.
-
-\paragraph{How to use the list.}
-For a degree-\(d\) polynomial, all candidate values come from the endpoints and at most \(d-1\) interior stationary points. Thus only finitely many tolerances, among the positive half-differences \((h-\ell)/2\), can cause any loss. For rational input the corresponding midpoints are algebraic and can be represented exactly. For a constant target, all admissible answers have infinite value. For a finite nonempty list the theorem reads
+\section{Which midpoints are indispensable?}
+An observation channel may happen to give a listed midpoint a poor score. The design question is whether that midpoint can be dropped \emph{before} we know the channel. Fix rational \(u\), rational \(\eps>0\), and a nonconstant \(f\in\Q[x]\). Let
 \[
- V(A)=\max\!\left\{V(D),\ \max_{a\in M_\eps}J(a)\right\}.
+ D=A\cap\Q,\qquad P=M_\eps\setminus\Q .
 \]
-If \(M_\eps\) is empty, density alone suffices. An omitted midpoint causes a strict gap only if its score beats \(V(D)\). Even with the same target, a constant channel gives zero to every answer with a nonempty wrong set.
+To find \(P\), evaluate \(f\) at its interior local extrema and its one-sided endpoint extrema. Match each peak value \(h\) to a trough value \(h-2\eps\). Keep the midpoint \(h-\eps\) if it belongs to \(A\) and is irrational. For degree \(d\), there are at most \(d+1\) state locations to inspect, and all values on the list are algebraic.
 
-\section{Why only one rational tolerance?}
-The only interior stationary points are \(0,-2/9,-r,r\). The endpoints and the first two stationary points have rational target values. The remaining two values are \(b-1\) and \(b+1\). For rational \(\eps\), two rational values have a rational midpoint, while a rational and an irrational value cannot differ by \(2\eps\). The only pair left has difference two. Thus \(V(A\cap\Q)=V(A)\) at \emph{every} positive rational tolerance other than one. At one, adding \(b\) alone restores the full value.
+\begin{theorem}[Necessity]\label{thm:converse}
+For a set of extra reports \(S\subseteq A\), the following statements are equivalent.
+\begin{enumerate}
+\item \(P\subseteq S\).
+\item For every single Gaussian channel of unit variance with rational polynomial mean, \(V(D\cup S)=V(A)\).
+\end{enumerate} In fact, for each \(a\in P\) and each \(0<\eta<1\), there is such a mean of degree at most three with
+\[
+ J(a)\ge 1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
+\]
+\end{theorem}
+
+\begin{proof}
+Sufficiency follows from Theorem~\ref{thm:cover}. For necessity, take a listed midpoint \(a\) and select two contact states \(v,w\): a local maximum with \(f(v)=a+\eps\) and a local minimum with \(f(w)=a-\eps\). Every report below \(a\) fails at \(v\); every report above it fails at \(w\). We shall arrange for both states to look almost identical to \(u\).
+
+All three states have relative neighborhoods where \(a\) is correct. At \(v,w\) this follows from the indicated extrema and continuity. At \(u\) there is strict slack: both endpoints of \(A\) are rational, so the irrational \(a\in A\) is interior. Write \(F\) for the closure in \(I\) of the wrong states for \(a\). The cubic
+\[
+ q(x)=(x-u)(x-v)(x-w)
+\]
+has no zero on \(F\). If \(F\ne\varnothing\), compactness gives an integer \(k>0\) with \(|kq|>2\) on \(F\). If \(F=\varnothing\), take \(k=1\), and \(J(a)=+\infty\).
+
+Replace \(v,w\) in \(kq\) by nearby rational numbers, leaving the factor \(x-u\) fixed. The resulting rational cubics converge uniformly to \(kq\) on \(I\) and vanish at \(u\). Take one, \(g\), close enough that \(|g|>\sqrt{2}\) on \(F\) and \(|g(v)|,|g(w)|<\sqrt{2\eta}\). The first inequality gives \(J(a)\ge1\). Each other report is wrong at one of \(v,w\), where the Gaussian divergence is at most \(\eta\). Thus even keeping \emph{every other real report} cannot compensate for omitting \(a\).
+\end{proof}
+
+The witnessing channel can change with the omitted midpoint and with \(\eta\). In particular this is a smallest list for a guarantee across channels. For a specified channel, some entries may be unnecessary. The degree bound concerns the mean function; its coefficients have no prescribed magnitude or precision bound.
+
+\section{Reading the list in the example}
+For the example in Section~2, the interior stationary points are \(0,-2/9,-r,r\). Only \(-r,r\) have irrational target values. At a rational tolerance, a pair with an irrational midpoint must have two irrational values, so the only possible pair is \(b-1,b+1\). This proves that one is the only bad rational tolerance. At one, keeping \(b\) restores the full score.
 
 \paragraph{What the equality is worth.}
 The behavior on either side of one is quite different (Table~\ref{tab:regimes}). If \(\eps<1\), every report misses at least one of \(-r,r\). If \(\eps>1\), all reports sufficiently close to \(b\) cover the three zero-information targets strictly. These reports have positive score by the compactness argument of Section~2.
@@ -141,7 +161,7 @@ Tolerance & \(V(D)\) & \(V(A)\)\\\midrule
 \end{table}
 
 \paragraph{Why the word rational matters.}
-The global target range is \([-1,b+1]\). This follows by evaluating \(f\) at its endpoints and stationary points, with \(0<f(-2/9)<1\). The local minima have values \(-1,0,b-1\); every local maximum except \(b+1\) is at most one. Thus the only maximum--minimum gap \emph{larger} than two is \((b+1)-(-1)\). For \(1<\eps<\eps_*\), Theorem~1 gives equality, and every band misses some target, so both values are finite. At the irrational tolerance \(\eps_*\) the unique band covering the entire range has center \(b/2\). Its score is infinite. Every rational answer still has a wrong state and hence a score at most \(\max_I p\). Above \(\eps_*\) an interval of centers covers the entire range. Only the finite positive gap at tolerance one occurs with rational input tolerance.
+The global target range is \([-1,b+1]\). This follows by evaluating \(f\) at its endpoints and stationary points, with \(0<f(-2/9)<1\). The local minima have values \(-1,0,b-1\); every local maximum except \(b+1\) is at most one. Thus the only maximum--minimum gap \emph{larger} than two is \((b+1)-(-1)\). For \(1<\eps<\eps_*\), Theorem~\ref{thm:cover} gives equality, and every band misses some target, so both values are finite. At the irrational tolerance \(\eps_*\) the unique band covering the entire range has center \(b/2\). Its score is infinite. Every rational answer still has a wrong state and hence a score at most \(\max_I p\). Above \(\eps_*\) an interval of centers covers the entire range. Only the finite positive gap at tolerance one occurs with rational input tolerance.
 
 \paragraph{Several channels.}
 For continuous Gaussian mean functions \(g_j\) with variance \(s_j>0\), cost \(c_j>0\), and budget fractions \(\lambda_j\ge0\) summing to one, take
@@ -150,16 +170,15 @@ For continuous Gaussian mean functions \(g_j\) with variance \(s_j>0\), cost \(c
 \]
 The same midpoints work for every \(\lambda\). Taking a supremum over allocations on both sides preserves the equality. In particular, a nested rational mesh with dense union recovers the static value in the limit once the indicated midpoints are included exactly. The proof supplies no mesh-size rate and uses no sequential stopping assumption.
 
-\balance
 \section{Relation to answer discretization}
 In Appendix F.1.1 of Poiani, Bernasconi, and Celli (2026), the target is a Gaussian mean. A fixed finite net can miss the statistically easiest report. The identity-channel calculation in Section~1 is the interior, unit-variance version of that example. Refinement there recovers the optimal static value. In our polynomial example, every rational net, and even their union, loses the entire positive value at tolerance one.
 
-Appendix F.1.2 also identifies a more severe danger. For their sequential guarantees, each observation model must retain some correct answer that is locally identifiable. For a single channel at a fixed reference, that condition translates into separation of the reference mean from the means of the wrong states. A retained identifiable answer has positive score. Its score may still be strictly below the optimum. Theorem~1 gives a target-dependent list that preserves the \emph{whole supremum}, even when several observation allocations are compared. It requires scalar closed-error bands and a compact state interval. Our latent states may share a law and have different correctness sets. Poiani et al. index correctness by the observation model itself. Their sequential algorithm estimates an unknown instance and controls error over a model class. Here \(u\) is held fixed for evaluating reports; the equality supplies neither a stopping rule nor a finite-mesh error bound.
+Appendix F.1.2 also identifies a more severe danger. For their sequential guarantees, each observation model must retain some correct answer that is locally identifiable. For a single channel at a fixed reference, that condition translates into separation of the reference mean from the means of the wrong states. A retained identifiable answer has positive score. Its score may still be strictly below the optimum. Theorems~\ref{thm:cover} and~\ref{thm:converse} identify the smallest augmentation preserving the \emph{whole supremum} uniformly over rational polynomial channels. The characterization uses closed scalar error bands on a compact state interval. Our latent states may share a law and have different correctness sets. Poiani et al. index correctness by the observation model itself. Their sequential algorithm estimates an unknown instance and controls error over a model class. Here \(u\) is held fixed for evaluating reports; the equality supplies neither a stopping rule nor a finite-mesh error bound.
 
-The interval of possible centers in the proof is familiar from worst-case optimal recovery, where a Chebyshev center minimizes the largest error over feasible targets (e.g., Paruchuri and Chatterjee, 2023). The extra step here is to locate a forced center using local extrema of \(f\) on the \emph{original} domain. This is why the same finite list works before the observation channels are specified.
+The interval of possible centers in the proof is familiar from worst-case optimal recovery, where a Chebyshev center minimizes the largest error over feasible targets (e.g., Paruchuri and Chatterjee, 2023). The contact argument locates the forced center on the original target graph. The cubic construction answers the converse question by prescribing which states are hard to distinguish. Together they turn a range bound into a rule for choosing an output representation.
 
 \section*{AI Use Statement}
-OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, write and check the proofs, locate related work, and prepare the figure and table. The derivative and contact identities were checked symbolically with SymPy.
+OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, develop and check the cubic converse, write the proofs, locate related work, and prepare the figure and table. The derivative and contact identities were checked symbolically with SymPy.
 
 \section*{References}
 Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
