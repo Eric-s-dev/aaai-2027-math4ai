@@ -177,6 +177,17 @@ For continuous Gaussian mean functions \(g_j\) with variance \(s_j>0\), cost \(c
 \]
 The same midpoints work for every \(\lambda\). Taking a supremum over allocations on both sides preserves the equality. In particular, a nested rational mesh with dense union recovers the static value in the limit once the indicated midpoints are included exactly. The proof supplies no mesh-size rate and uses no sequential stopping assumption.
 
+\section{What can a statistician report?}
+Consider a known unit-variance channel. After \(n\) independent draws, a rule may issue a number or abstain. Require that at every latent state the probability of issuing a wrong number is at most \(\delta\). Measure the probability of issuing a number at the prespecified reference \(u\). A rule may use \(u\) as a design point; validity is required even when the true state is elsewhere.
+
+Let \(a\) have \(J(a)\ge\gamma>0\) and both edge costs at most \(\eta\). If \(a\) is forbidden, every such rule satisfies
+\[
+  \Pr_u(\text{issue a number})\le 2\delta+\sqrt{2n\eta}.
+\]
+Indeed, a number below \(a\) is wrong at an upper-edge state of cost at most \(\eta\), so that event has probability at most \(\delta\) there. The \(n\)-draw divergence from the reference is at most \(n\eta\); Pinsker's inequality adds at most \(\sqrt{n\eta/2}\) when transferring the event to \(u\). Transfer the event of a number above \(a\) from the lower-edge state and add. This is the fixed-sample change-of-measure argument used in exploration lower bounds (Kaufmann et al., 2016, Remark~2).
+
+If \(a\) is allowed, issue it when \(|\bar Y-g(u)|\le\sqrt{\gamma/2}\), and otherwise abstain. Every wrong state's mean is at least \(\sqrt{2\gamma}\) from \(g(u)\). A one-sided Gaussian tail bounds the false-report probability by \(e^{-n\gamma/4}\); at \(u\) a two-sided tail bounds abstention by \(2e^{-n\gamma/4}\). In Section~2, \(a=b\) has \(\eta=0\). At five percent error, every rule omitting \(b\) reports with probability at most ten percent for \emph{every} sample size. Allowing \(b\) yields at least ninety-five percent once \(n\ge(4/J(b))\log 40\). These probabilities concern power at \(u\); the rule can abstain elsewhere.
+
 \section{Relation to answer discretization}
 In Appendix F.1.1 of Poiani, Bernasconi, and Celli (2026), the target is a Gaussian mean. A fixed finite net can miss the statistically easiest report. The identity-channel calculation in Section~1 is the interior, unit-variance version of that example. Refinement there recovers the optimal static value. In our polynomial example, every rational net, and even their union, loses the entire positive value at tolerance one.
 
@@ -191,4 +202,6 @@ OpenAI Codex helped derive the polynomial example and midpoint criterion from ea
 Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
 \par\medskip\noindent
 Pradyumna Paruchuri and Debasish Chatterjee. \href{https://doi.org/10.1016/j.sysconle.2023.105648}{Attaining the Chebyshev bound for optimal learning: A numerical algorithm}. \emph{Systems \& Control Letters}, 181, 105648, 2023.
+\par\medskip\noindent
+Emilie Kaufmann, Olivier Capp\'e, and Aur\'elien Garivier. \href{https://jmlr.org/papers/v17/kaufman16a.html}{On the complexity of best-arm identification in multi-armed bandit models}. \emph{JMLR}, 17(1), 1--42, 2016.
 \end{document}
