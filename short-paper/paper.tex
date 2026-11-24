@@ -86,27 +86,18 @@ Suppose \(V(D)<V(A)\). Choose \(a\) scoring above \(V(D)\) and any finite \(V(D)
 Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapest upper contact, and every report above \(a\) fails at the cheapest lower contact. Hence all other scores are at most \(R(a)\). For any \(0\le t<R(a)\), at least one edge is absent from \(K_t\), and the band centered at \(a\) covers \(K_t\). This makes \(B_t\) an interval of positive length. Some rational report in it scores at least \(t\). Hence \(V(D)=R(a)\), also when \(R(a)=0\) by nonnegativity. Only \(a\) can exceed this value.
 \end{proof}
 
-\paragraph{The two states that certify a loss.}
-For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
-\begin{align*}
- V(A)&=\inf_{\Delta>2\eps} w,\\
- V(D)&=\min\!\left\{V(A),\
-           \inf_{\Delta=2\eps,\, m\notin\Q} w\right\}.
-\end{align*}
-Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnothing\}\). On \(K_t\) a target span greater than \(2\eps\) excludes every center. At equality only the midpoint survives. For a fixed missing midpoint \(a\), the cheapest such pair costs \(R(a)\).
-
-For polynomial \(p\), compute \(J(a)\) by minimizing \(p\) on the closures of the wrong intervals cut out by the band-edge roots.
-
-\paragraph{Which display values should we add?}
-For a finite table of closed acceptance intervals, assume every intersecting pair of rows (including self-pairs) shares an original display value. Measure excess absolute error against nearest rounding on the \emph{final} display at the same reading. In a gap between adjacent values \(a<b\), each row end \(r\) strictly inside forces a safe monotone display to round down through \(r\). Each row start \(l\) inside forces it to round up from \(l\). The pairwise check keeps the forced regions disjoint. Use nearest rounding elsewhere and keep display values fixed. The worst excess in the gap is the largest of
+\paragraph{Designing a finite display.}
+For a table of closed intervals, safe rounding keeps a reading in every row it passes. Assume every intersecting pair, including self-pairs, shares an old display value. We seek a monotone rule fixing display values, and measure extra absolute error against nearest rounding on the \emph{final} display. Between neighbors \(x<y\), a row ending at \(r\in(x,y)\) forces rounding down through \(r\); a row starting at \(l\in(x,y)\) forces rounding up from \(l\). These regions are disjoint by the pairwise check. Round to nearest elsewhere. The excess absolute error stays within \(T\ge0\) exactly when
 \[
-     0,\quad 2r-a-b,\quad a+b-2l
+     x+y\ge 2r-T,\qquad x+y\le 2l+T
 \]
-over its interior ends and starts, since using the farther value costs twice the distance to the midpoint. In EBU Tech~3341 (Table~1, cases~1--14) all loudness endpoints are displayable, so the excess is zero.
+for every interior end and start, respectively. Displayable endpoints impose no constraint, as in EBU Tech~3341, Table~1, cases~1--14.
 
-Greedy insertion can fail at the second slot. Start with \(0,20\) and rows \([0,8]\), \([0,16]\), \([17,20]\). For one insertion \(8<z<16\), the table cost is \(\max(16-z,z-14)\), minimized at \(15\) with cost \(1\). Placements outside this interval cost at least \(2\) by the gap formula. With \(15\) fixed, both gaps cost \(1\), at readings \(8\) and \(17\). A second insertion can repair only one gap. Insert \(6,13\) together. The new midpoints \(3,9.5,16.5\) let every row keep both endpoints under nearest rounding, for zero excess.
+With old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), the unique best single addition is \(15\). Both gaps still cost \(1\). A second addition can fix only one. Adding \(16,17\) together gives zero: the undisplayed end \(8\) can safely round to \(0\) in a tie. At budgets \(0,1,12\) the minimum counts are \(2,1,0\).
 
-For \(k\) slots, place the old values in a sorted list with \(k\) extra entries. Repeats allow unused slots. For each adjacent pair \(a,b\), a row end \(r\) must satisfy at least one of \(r\le a\), \(r\ge b\), or \(2r-a-b\le T\). Apply the same test to row starts with \(a+b-2l\le T\) as the third option. Each choice of old positions and inequality branches gives a linear program minimizing \(T\ge0\). The least feasible optimum gives the joint locations and their worst excess.
+To find the fewest additions at budget \(T\), work in each old gap. Every row end precedes every row start there: an end row contains the left old value, a start row the right one, and an overlap would miss the old display. Cut halfway between the last end and first start, using the old gap boundary for an empty run. In any feasible chain keep the two sites straddling the cut (one if it lies on the cut). Before them, slide each free site right to the next end or the first kept site, whichever comes first. No end is crossed, and larger neighbor sums relax every end constraint. Merge duplicates. After the cut, slide left to starts in the same way.
+
+Only the two kept sites can now be off the endpoint list. On each side, shortest paths through endpoints joined by budget-feasible gaps give the fewest anchored steps. Try the adjoining anchor and endpoint cell for each kept site, including singleton cells. Use the constraints inside each cell, allowing its boundaries: endpoints that coincide with a site drop out. The three joining gaps bound the two sites and their sum, so interval intersection gives their positions. Take the shortest feasible chain and sum counts across old gaps. For rational data, binary search recovers the exact least budget using at most \(k\) additions.\footnote{Scale endpoints and cuts to integers. Each choice leaves three variables with coefficients \(0,\pm1\); vertex denominators are at most five by Hadamard's bound. All local optima, hence their maxima, lie on a \(1/60\) grid. Binary search takes polynomially many bit operations with the polynomial number of anchor and cell choices.}
 
 \clearpage
 \section{One target under different sensors}
@@ -126,6 +117,15 @@ The loss persists even when the format can represent a rational arbitrarily clos
 
 \paragraph{Changing the calibration.}
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
+
+\paragraph{Reading the sensor comparison from two states.}
+Under either calibration, a loss comes down to a pair of states. For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
+\begin{align*}
+ V(A)&=\inf_{\Delta>2\eps} w,\\
+ V(D)&=\min\!\left\{V(A),\
+           \inf_{\Delta=2\eps,\, m\notin\Q} w\right\}.
+\end{align*}
+Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnothing\}\). On \(K_t\) a target span greater than \(2\eps\) excludes every center. At equality only the midpoint survives. For a fixed missing midpoint \(a\), the cheapest such pair costs \(R(a)\).
 
 \newpage
 \paragraph{When the rational value falls to zero.}
