@@ -98,8 +98,10 @@ An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at wh
 \paragraph{Computing the test.}
 For nonconstant polynomial \(p\), the edge roots partition \(I\) into intervals on which \(a\) is either valid or wrong. Take the closure of each strictly wrong interval and minimize \(p\) there using its endpoints and interior stationary points. Their least value is \(J(a)\). This explains a distinction in Figure~\ref{fig:band}: states \(-r\) and \(r\) enter the edge test, although strictly wrong states for \(b\) can approach neither point.
 
-\paragraph{When is it safe to round to the display grid?}
-Check whether both endpoints of every closed acceptance interval are displayable. If so, rounding to the nearest display value keeps every interval the report already satisfies (its endpoint is closer than any value beyond it), so the best score is preserved for any sensor. For example, the one-decimal loudness format in EBU Tech~3341 passes this check for Table~1, cases~1--14, including the two programme excerpts with an accepted range of \([-23.1,-22.9]\)~LUFS.
+\paragraph{Can one rounding rule preserve a whole table?}
+For a finite table of closed acceptance intervals, check each pair of rows, including each row paired with itself. A single rule can preserve every test a reading passes exactly when every nonempty pairwise intersection contains a display value. Indeed, among the rows accepting a reading, the largest lower endpoint and the smallest upper endpoint determine their common interval. Any display value in it preserves all those rows.
+
+For rounding to the \emph{nearest} display value with a fixed tie rule, check whether each row still accepts both of its endpoints after rounding. This suffices by monotonicity and is necessary at the endpoints themselves. For example, with integer outputs the rows \([0,1.8]\) and \([1,2]\) pass the pairwise test, yet rounding \(1.7\) to \(2\) fails the first row. Reporting \(1\) preserves both. In EBU Tech~3341 (Table~1, cases~1--14), the loudness intervals already have both endpoints on the permitted one-decimal grid, so nearest rounding is safe.
 
 \clearpage
 \section{One target under different sensors}
