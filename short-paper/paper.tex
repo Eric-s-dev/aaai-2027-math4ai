@@ -18,11 +18,14 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-Suppose we observe a noisy Gaussian mean and must report a function of that mean to a fixed tolerance. Can we restrict the report to rational numbers without changing the best information value? In one example, allowing a single irrational answer raises the value from \(0.315\) to \(0.485\), even with direct observations of the mean. We give an exact test for a known sensor. Check the two edges of the tolerance band at finitely many candidate answers. If rounding loses value, exactly one candidate accounts for the loss, and the two edge costs give the best remaining value. Changing the sensor can remove the loss while leaving the target and its tolerance intact.
+A hidden state determines a Gaussian observation mean and a scalar target to be reported within a fixed tolerance. Can we restrict the report to rational numbers without changing the best information value? In one example, allowing a single irrational answer raises the value from \(0.315\) to \(0.485\), even with direct observations of the mean. We give an exact test for a known sensor. At each candidate answer, compare the infimum cost of a strictly wrong state with the larger of the two minimum edge costs. If rounding loses value, exactly one candidate accounts for the loss, and the two edge costs give the best remaining value. Changing the sensor can remove the loss while leaving the target and its tolerance intact.
 \end{abstract}
 
 \section{How much can rounding cost?}
 Suppose \(Y\sim N(x,1)\). Even with this familiar measurement, requiring a numerical report to have finitely many digits can have a statistical cost that persists at every precision. Figure~\ref{fig:band} gives an example. At the reference mean zero, the best report protects against every rival mean out to distance \(0.985\) (rounded). Rounding that report in either direction exposes a rival only \(0.794\) away. Under Gaussian noise the information per observation is half the squared distance. Rounding therefore costs about \(35\%\) of the best information value. The target and sensor in this example both have integer coefficients.
+
+\paragraph{What was already known?}
+Poiani et al.\ (2026, Appendix~F.1.1) give a Gaussian mean example where a finite net misses the best answer. In their example an increasingly fine mesh recovers the value at an interior mean. Appendix~F.1.2 also warns that a grid can discard every locally identifiable answer. Our question is how to decide, for a specified sensor and target, whether the \emph{entire dense set} of rational reports loses value and exactly how much it loses. In the opening example every state has a different observation law, and the best rational score is strictly positive.
 
 \paragraph{What counts as a rival?}
 A state \(x\in I=[-1,1]\) gives observations \(N(g(x),1)\) and a target \(f(x)\). A report \(a\) is correct at \(x\) when \(|f(x)-a|\le\eps\). Fix a reference \(u\in I\). Its acceptable reports form \(A=[f(u)-\eps,f(u)+\eps]\). A rival for \(a\) is any state where that report is strictly wrong. The cost of distinguishing \(u\) from a rival \(x\) is the per-observation Kullback--Leibler divergence \(p(x)=(g(x)-g(u))^2/2\). For a set \(S\subseteq A\) of available reports, define
@@ -32,10 +35,7 @@ A state \(x\in I=[-1,1]\) gives observations \(N(g(x),1)\) and a target \(f(x)\)
 \]
 An answer correct everywhere has score \(+\infty\). Our comparison is between all real reports and \(D=A\cap\Q\). The latter even allows exact fractions. A strict loss for \(D\) persists for every finite decimal precision.
 
-\paragraph{What was already known?}
-Poiani et al.\ (2026, Appendix~F.1.1) give a Gaussian mean example where a finite net misses the best answer. In their example an increasingly fine mesh recovers the value at an interior mean. Appendix~F.1.2 also warns that a grid can discard every locally identifiable answer. Our question is how to decide, for a specified sensor and target, whether the \emph{entire dense set} of rational reports loses value and exactly how much it loses. In the opening example every state has a different observation law, and the best rational score is strictly positive.
-
-\begin{figure}[!t]
+\begin{figure}[!h]
 \centering
 \begin{tikzpicture}[x=2.63cm,y=1.10cm,font=\small]
 \def\bb{0.47247039}
@@ -56,12 +56,13 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \label{fig:band}
 \end{figure}
 
+\clearpage
 \section{A test for a known sensor}
 Assume \(f\) is a nonconstant rational polynomial, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
 
 Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
 \[
- c_\pm(a)=\min_{f(x)=a\pm\eps}p(x),\qquad
+ c_\pm(a)=\min_{f(x)=a\pm\eps}p(x),\quad
  R(a)=\max\{c_+(a),c_-(a)\}.
 \]
 Each minimum runs over \emph{all} roots on its edge, including points where the target crosses the edge.
@@ -85,10 +86,22 @@ Suppose \(V(D)<V(A)\). Choose \(a\) scoring above \(V(D)\) and any finite \(V(D)
 Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapest upper contact, and every report above \(a\) fails at the cheapest lower contact. Hence all other scores are at most \(R(a)\). For any \(0\le t<R(a)\), at least one edge is absent from \(K_t\), and the band centered at \(a\) covers \(K_t\). This makes \(B_t\) an interval of positive length. Some rational report in it scores at least \(t\). Hence \(V(D)=R(a)\), also when \(R(a)=0\) by nonnegativity. Only \(a\) can exceed this value.
 \end{proof}
 
-\paragraph{Computing the test.}
-For polynomial \(p\), the edge roots partition \(I\) into intervals on which \(a\) is either valid or wrong. Take the closure of each strictly wrong interval and minimize \(p\) there using its endpoints and interior stationary points. Their least value is \(J(a)\). This explains a distinction in Figure~\ref{fig:band}: states \(-r\) and \(r\) enter the edge test, although strictly wrong states for \(b\) can approach neither point.
+\paragraph{The two states that certify a loss.}
+The same proof gives another way to read the test. For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
+\begin{align*}
+ V(A)&=\inf_{\Delta>2\eps} w,\\
+ V(D)&=\min\!\left\{V(A),\
+           \inf_{\Delta=2\eps,\, m\notin\Q} w\right\}.
+\end{align*}
+An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at which \(B_t\cap S\) is empty: below \(V(S)\) some report scores above \(t\), and above \(V(S)\) none is correct on \(K_t\). The most widely separated targets on \(K_t\) are attained. If their distance exceeds \(2\eps\), they rule out every center. If it equals \(2\eps\), their midpoint is the only center. These two cases give the two formulas. At a fixed missing midpoint the cheapest such pair has cost \(R(a)\).
 
-\section{Two sensors, one target}
+\paragraph{Computing the test.}
+For nonconstant polynomial \(p\), the edge roots partition \(I\) into intervals on which \(a\) is either valid or wrong. Take the closure of each strictly wrong interval and minimize \(p\) there using its endpoints and interior stationary points. Their least value is \(J(a)\). This explains a distinction in Figure~\ref{fig:band}: states \(-r\) and \(r\) enter the edge test, although strictly wrong states for \(b\) can approach neither point.
+
+A useful shortcut follows for monotone polynomial targets. Their two extremal values are rational endpoint values, so \(P\) is empty at every rational tolerance. Every continuous sensor then preserves the full supremum under rational reporting.
+
+\clearpage
+\section{One target under different sensors}
 Take \(u=0,\ \eps=1\) and
 \[
  f(x)=x^2(1-x^6)+x^3(3-4x^6).
@@ -106,6 +119,20 @@ The loss persists even when the format can represent a rational arbitrarily clos
 \paragraph{Changing the calibration.}
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
+\newpage
+\paragraph{When the rational value falls to zero.}
+How does losing all the information for a report affect what can be said after sampling? Keep the target in Figure~\ref{fig:band} and take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule may issue a number or abstain. At every state require the \emph{unconditional} probability of issuing a wrong number to be at most \(\delta\), with \(0<\delta\le1/2\). Measure its probability of issuing a number at the prespecified reference \(u=0\).
+
+The states \(-r,0,r\) now have identical laws. Any report below \(b\) is wrong at \(r\), so such reports have total probability at most \(\delta\) at zero as well. Reports above \(b\) likewise have probability at most \(\delta\) by considering \(-r\). If \(b\) is omitted, the reporting probability is at most \(2\delta\) for every \(n\). This bound is attained using only rational reports. Randomly issue \(0\) and \(1\) with probability \(\delta\) each, and otherwise abstain. Their correctness bands cover the whole target range \([-1,b+1]\subset[-1,2]\), so at most one of the two reports is wrong at any state.
+
+If \(b\) is allowed, let \(\gamma=J(b)>0\): the wrong-state closure \([s,1]\) misses every zero of \(g\). Issue \(b\) when \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Each wrong mean is at least \(\sqrt{2\gamma}\) from zero. Gaussian tails bound the probability of a wrong report by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). Let \(\pi_n(S)\) be the best reference reporting probability under the uniform error requirement with answers in \(S\). At 5\% error the bounds read
+\begin{align*}
+ \pi_n(D)&=0.10 &&\text{for every }n,\\
+ \pi_n(D\cup\{b\})&\ge0.95 &&\text{for }n\ge (4/\gamma)\log 40 .
+\end{align*}
+The second probability tends to one. The \(10\%\) cap is exact at each sample size. The \(95\%\) level is one choice of power.
+
+\clearpage
 \section{If the sensor is chosen later}
 The fixed-sensor test can discard entries from \(P\). A reporting format chosen before the sensor is known has to keep the entire list. The strength of this statement depends on the allowed degree of the sensor.
 
@@ -130,15 +157,8 @@ where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge 
 
 The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. Section~3 already gives a strict loss with a linear mean.
 
-\section{A sharp reporting consequence}
-How does losing all the information for a report affect what can be said after sampling? Keep the target in Figure~\ref{fig:band} and take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule may issue a number or abstain. At every state require the \emph{unconditional} probability of issuing a wrong number to be at most \(\delta\), with \(0<\delta\le1/2\). Measure its probability of issuing a number at the prespecified reference \(u=0\).
-
-The states \(-r,0,r\) now have identical laws. Any report below \(b\) is wrong at \(r\), so such reports have total probability at most \(\delta\) at zero as well. Reports above \(b\) likewise have probability at most \(\delta\) by considering \(-r\). If \(b\) is omitted, the reporting probability is at most \(2\delta\) for every \(n\). This bound is attained using only rational reports. Randomly issue \(0\) and \(1\) with probability \(\delta\) each, and otherwise abstain. Their correctness bands cover the whole target range \([-1,b+1]\subset[-1,2]\), so at most one of the two reports is wrong at any state.
-
-If \(b\) is allowed, let \(\gamma=J(b)>0\): the wrong-state closure \([s,1]\) misses every zero of \(g\). Issue \(b\) when \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Each wrong mean is at least \(\sqrt{2\gamma}\) from zero. Gaussian tails bound the probability of a wrong report by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). Thus at 5\% error the best rational reporting probability is \emph{exactly} 10\% at every sample size. Allowing \(b\) yields at least 95\% for \(n\ge(4/\gamma)\log 40\), and the attainable probability tends to one. These are local reporting probabilities under a uniform error requirement.
-
 \paragraph{Where the distinction matters.}
-Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Here their scalar target range already determines the ordinary Chebyshev center (Paruchuri and Chatterjee, 2023). The extra possibility for a dense output format is that at a given cost the range has width \emph{exactly} \(2\eps\) and its unique center is missing. Theorem~\ref{thm:fixed} prices that event using the sensor. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For the example, one is the only such positive rational tolerance. If the tolerance can be enlarged by any \(\rho>0\), a rational report within \(\rho\) of an exact center retains all the states it covered. The cost here comes from imposing the original closed tolerance exactly.
+Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Paruchuri and Chatterjee (2023) also allow the center to be chosen from a discretized output set and minimize the resulting worst-case radius. Here the radius is fixed by the reporting requirement. We ask at what information cost a dense output set first fails to supply a center. The extra possibility for a dense output format is that at a given cost the range has width \emph{exactly} \(2\eps\) and its unique center is missing. Theorem~\ref{thm:fixed} prices that event using the sensor. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For this target, \(\eps=1\) is the only positive rational tolerance at which any sensor can exhibit a loss. If the tolerance can be enlarged by any \(\rho>0\), a rational report within \(\rho\) of an exact center retains all the states it covered. The cost here comes from imposing the original closed tolerance exactly.
 
 \section*{AI Use Statement}
 OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. A fresh model reviewer read an earlier draft and suggested the degree lower bound and the sharp reporting probability.
