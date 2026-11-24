@@ -98,12 +98,19 @@ An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at wh
 \paragraph{Computing the test.}
 For nonconstant polynomial \(p\), the edge roots split \(I\) into valid and strictly wrong intervals. To find \(J(a)\), minimize \(p\) on the closure of each wrong interval using its endpoints and interior stationary points. In Figure~\ref{fig:band}, \(\pm r\) enter the edge test but lie outside these closures.
 
-\paragraph{Where should a display switch?}
-For a finite display and a finite table of closed acceptance intervals, check that every two intersecting rows share a display value, including each row paired with itself. Otherwise no rule preserves every test a reading passes.
+\paragraph{How much can a safe display cost?}
+Consider a finite display and a finite table of closed acceptance intervals. First check that every intersecting pair of rows, including self-pairs, shares a display value. Otherwise some reading cannot retain all the tests it passes.
 
-Consider adjacent display values \(d<e\). In the open gap, let \(\alpha\) be the largest right endpoint of a row (default \(d\)), and \(\beta\) the smallest left endpoint (default \(e\)). A row ending in the gap must contain \(d\), and one starting there must contain \(e\). If \(\beta\le\alpha\), two rows would meet entirely inside the gap, so the check guarantees \(\alpha<\beta\). To preserve these rows, a monotone rule fixing display values must return \(d\) through \(\alpha\) and \(e\) from \(\beta\) onward. Between them every row accepting the reading contains both outputs. Thus the switch can be anywhere in \([\alpha,\beta]\), independently in each gap. At an interior switch either output is valid.
+Between adjacent display values \(d<e\), let \(\alpha\) be the largest row right endpoint strictly inside the gap (default \(d\)), and \(\beta\) the smallest row left endpoint there (default \(e\)). Rows ending in the gap contain \(d\), and rows starting there contain \(e\). The pairwise check gives \(\alpha<\beta\), since otherwise two rows overlap only inside the gap. A safe monotone display fixing \(d,e\) must show \(d\) through \(\alpha\) and \(e\) from \(\beta\) onward. In between, either value preserves every row the reading passes.
 
-Use nearest rounding on \((\alpha,\beta)\), with ties fixed, and saturate outside the display range. This clips the usual midpoint to \([\alpha,\beta]\) and minimizes absolute error at each reading, since deviations from nearest are forced. For display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), taking ties upward gives the usual first switch at \(0.5\). In the second gap the closest valid rule still displays \(1\) at \(1.8\) and switches to \(2\) immediately above it. In EBU Tech~3341 (Table~1, cases~1--14), all loudness interval endpoints are displayable, so ordinary nearest rounding works throughout those tests.
+Use nearest rounding in this free interval and saturate outside the display range. Compared with nearest rounding at the same reading, the least possible worst-case increase in absolute error in this gap is
+\[
+        2\,\mathrm{dist}\bigl(m,[\alpha,\beta]\bigr),
+        \qquad m=(d+e)/2 .
+\]
+Indeed, when forced to use the farther value at \(x\), the extra error is \(2|x-m|\), largest at \(\alpha\) if \(m<\alpha\), or at \(\beta\) if \(m>\beta\). Take the maximum over gaps for the whole table. It vanishes exactly when every midpoint is an allowed switch, even if a tie must be resolved differently.
+
+For display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), the second midpoint \(1.5\) moves to \(1.8\). At \(1.8\) the display must still show \(1\), costing \(0.8-0.2=0.6\) extra, the worst case. In EBU Tech~3341 (Table~1, cases~1--14) the loudness endpoints are displayable, so the extra cost is zero.
 
 \clearpage
 \section{One target under different sensors}
