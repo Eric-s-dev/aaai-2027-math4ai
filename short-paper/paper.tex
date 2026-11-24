@@ -3,7 +3,6 @@
 \usepackage[preprint]{aistats2027}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
-\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
@@ -19,13 +18,13 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-Can we round a report to arbitrarily many decimal places without losing the evidence for it? In a single Gaussian experiment with integer polynomial data, one irrational report has positive information value and every rational report has value zero. We characterize the reports that must be kept exactly when only the target and tolerance are known. For a rational polynomial target on an interval, pair each local maximum value with each local minimum value exactly twice the tolerance below it. Keep the admissible irrational midpoints. Adding these reports to the rationals preserves the optimal static value for every continuous Gaussian mean function. Each entry is indispensable: for any omitted midpoint, a rational cubic mean can give it score at least one and every other report arbitrarily small score. The same list works across observation allocations.
+Two hidden states can produce the same Gaussian observations and agree on just one acceptable numerical report. We give an integer-polynomial example where that report is irrational and rounding it to any precision destroys all its information value. For a known sensor, we derive an exact test for this loss and compute the best score left after rounding from the two edges of the tolerance band. If the sensor has yet to be chosen, a finite rule suffices: keep the admissible irrational midpoints of peaks and troughs exactly two tolerances apart. Every entry is necessary for a guarantee across rational polynomial sensors; a single cubic can witness the cost of omitting any chosen entry. The results concern scalar polynomial targets, rational reference states and exact closed rational tolerances.
 \end{abstract}
 
 \section{Which answers can be rounded?}
 An estimate usually comes with two precisions. The scientific tolerance specifies how far the report may be from the target. The number of digits in the report specifies which answers are available. Making this second precision arbitrarily fine can still destroy all the evidence for an answer. Figure~\ref{fig:band} shows the simplest way to see why: two states have identical observations, and their acceptable reports touch at a single number.
 
-We ask which reports should be stored symbolically if the target is known before the observation channel is chosen. There is an exact answer for scalar polynomial targets. Theorem~\ref{thm:cover} gives a finite list. Theorem~\ref{thm:converse} shows why deleting even one entry can be costly.
+Poiani et al.\ (2026, Appendix~F.1) explain why an answer grid can discard every locally identifiable report. This leaves two decisions for someone implementing a reporting format. Given a sensor, will rounding actually cost anything? Section~\ref{sec:fixed} computes the loss and compares two sensors observing the same target. If several sensors must share a format, which exact reports must it support? Theorem~\ref{thm:converse} gives the smallest list for that guarantee.
 
 \paragraph{What a report is worth.}
 A hidden state \(x\in I=[-1,1]\) determines two quantities. We observe a draw from \(N(g(x),1)\) and want to report the scalar \(f(x)\) to within \(\eps>0\). At a fixed reference state \(u\), every answer in \(A=[f(u)-\eps,f(u)+\eps]\) is correct. How hard would it be to distinguish \(u\) from a state at which a chosen answer \(a\) is wrong? The per-observation Kullback--Leibler divergence between their laws is \(p(x)=(g(x)-g(u))^2/2\). The least divergence over those rival states gives the static score
@@ -114,10 +113,9 @@ Suppose the sensor is already known. A peak and a trough can force a report, but
 
 Assume from here on that \(f\in\Q[x]\), \(u\in\Q\) and \(\eps\in\Q\). Write \(D=A\cap\Q\) and \(P=M_\eps\setminus\Q\). Every \(a\in P\) is interior to \(A\), whose endpoints are rational. Compute the cheapest state on each of the two band edges:
 \[
- c_{\pm}(a)=\min_{x:\, f(x)=a\pm\eps} p(x),\qquad
- R(a)=\max\{c_+(a),c_-(a)\}.
+ c_{\pm}(a)=\min\{p(x): f(x)=a\pm\eps,\ x\in I\}.
 \]
-The minimum ranges over \emph{all} roots on the edge. A single cheap root suffices to refute a rounded report.
+Write \(R(a)=\max\{c_+(a),c_-(a)\}\). The minimum on each edge ranges over \emph{all} its roots. A single cheap root suffices to refute a rounded report.
 
 \noindent\textbf{Fixed-channel criterion.}
 The restriction to \(D\) loses value if and only if some \(a\in P\) satisfies \(J(a)>R(a)\). In that case \(a\) is unique, and
@@ -189,16 +187,16 @@ Indeed, a number below \(a\) is wrong at an upper-edge state of cost at most \(\
 If \(a\) is allowed, issue it when \(|\bar Y-g(u)|\le\sqrt{\gamma/2}\), and otherwise abstain. Every wrong state's mean is at least \(\sqrt{2\gamma}\) from \(g(u)\). A one-sided Gaussian tail bounds the false-report probability by \(e^{-n\gamma/4}\); at \(u\) a two-sided tail bounds abstention by \(2e^{-n\gamma/4}\). In Section~2, \(a=b\) has \(\eta=0\). At five percent error, every rule omitting \(b\) reports with probability at most ten percent for \emph{every} sample size. Allowing \(b\) yields at least ninety-five percent once \(n\ge(4/J(b))\log 40\). These probabilities concern power at \(u\); the rule can abstain elsewhere.
 
 \section{Relation to answer discretization}
-In Appendix F.1.1 of Poiani, Bernasconi, and Celli (2026), the target is a Gaussian mean. A fixed finite net can miss the statistically easiest report. The identity-channel calculation in Section~1 is the interior, unit-variance version of that example. Refinement there recovers the optimal static value. In our polynomial example, every rational net, and even their union, loses the entire positive value at tolerance one.
+In Poiani et al.\ (2026, Appendix~F.1.1), a finite net misses the most efficient report for a Gaussian mean. Refinement recovers its static value in the interior, as in Section~1. Appendix~F.1.2 gives the more serious warning: a net can violate the requirement that every observation model retain a locally identifiable answer. Their correctness sets are indexed by observation laws; our correctness sets are indexed by latent states that may share a law. Our fixed-channel test measures the loss in the full information supremum. The quantifier in Theorem~\ref{thm:converse} is different again: fix the target and output format, then allow the sensor to vary.
 
-Appendix F.1.2 also identifies a more severe danger. For their sequential guarantees, each observation model must retain some correct answer that is locally identifiable. For a single channel at a fixed reference, that condition translates into separation of the reference mean from the means of the wrong states. A retained identifiable answer has positive score. Its score may still be strictly below the optimum. Theorems~\ref{thm:cover} and~\ref{thm:converse} identify the smallest augmentation preserving the \emph{whole supremum} uniformly over rational polynomial channels. The characterization uses closed scalar error bands on a compact state interval. Our latent states may share a law and have different correctness sets. Poiani et al. index correctness by the observation model itself. Their sequential algorithm estimates an unknown instance and controls error over a model class. Here \(u\) is held fixed for evaluating reports; the equality supplies neither a stopping rule nor a finite-mesh error bound.
-
-The interval of possible centers in the proof is familiar from worst-case optimal recovery, where a Chebyshev center minimizes the largest error over feasible targets (e.g., Paruchuri and Chatterjee, 2023). The contact argument locates the forced center on the original target graph. The cubic construction answers the converse question by prescribing which states are hard to distinguish. Together they turn a range bound into a rule for choosing an output representation.
+Optimal recovery already relates estimation difficulty to pairs of states that are hard to distinguish (Donoho, 1994), and the center of a scalar range is the elementary Chebyshev-center construction (Paruchuri and Chatterjee, 2023). Here the two states occur on opposite tolerance edges of a specific missing output. For a given channel their cheapest representatives determine the best score left by rounding. For an unspecified channel, the cubic in Theorem~\ref{thm:converse} makes both contacts cheap while keeping every strictly wrong state separated. This is the representation claim; it does not require a new testing inequality.
 
 \section*{AI Use Statement}
-OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, develop and check the cubic converse, write the proofs, locate related work, and prepare the figure and table. The derivative and contact identities were checked symbolically with SymPy.
+OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, develop and check the cubic converse, fixed-channel test and reporting bounds, write the proofs, locate related work, and prepare the figure. The derivative and contact identities were checked symbolically with SymPy.
 
 \section*{References}
+David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
+\par\medskip\noindent
 Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
 \par\medskip\noindent
 Pradyumna Paruchuri and Debasish Chatterjee. \href{https://doi.org/10.1016/j.sysconle.2023.105648}{Attaining the Chebyshev bound for optimal learning: A numerical algorithm}. \emph{Systems \& Control Letters}, 181, 105648, 2023.
