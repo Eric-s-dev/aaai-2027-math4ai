@@ -87,7 +87,7 @@ Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapes
 \end{proof}
 
 \paragraph{Designing a finite display.}
-For a table of closed intervals, safe rounding keeps a reading in every row it passes. Assume every intersecting pair, including self-pairs, shares an old display value. We seek a monotone rule fixing display values, and measure extra absolute error against nearest rounding on the \emph{final} display. Between neighbors \(x<y\), a row ending at \(r\in(x,y)\) forces rounding down through \(r\); a row starting at \(l\in(x,y)\) forces rounding up from \(l\). These regions are disjoint by the pairwise check. Round to nearest elsewhere. The excess absolute error stays within \(T\ge0\) exactly when
+Each state in \(K_t\) supplies a closed interval of acceptable reports. Given a finite table of such intervals, can a display round a report while keeping every row it passes? Assume every intersecting pair, including self-pairs, shares an old display value. Require a monotone rule fixing display values. Measure extra absolute error against nearest rounding on the \emph{final} display. Between neighbors \(x<y\), a row ending at \(r\in(x,y)\) forces rounding down through \(r\); a row starting at \(l\in(x,y)\) forces rounding up from \(l\). These regions are disjoint by the pairwise check. Round to nearest elsewhere. The excess absolute error stays within \(T\ge0\) exactly when
 \[
      x+y\ge 2r-T,\qquad x+y\le 2l+T
 \]
@@ -97,7 +97,7 @@ With old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), the unique best sing
 
 To find the fewest additions at budget \(T\), work in each old gap. Every row end precedes every row start there: an end row contains the left old value, a start row the right one, and an overlap would miss the old display. Cut halfway between the last end and first start, using the old gap boundary for an empty run. In any feasible chain keep the two sites straddling the cut (one if it lies on the cut). Before them, slide each free site right to the next end or the first kept site, whichever comes first. No end is crossed, and larger neighbor sums relax every end constraint. Merge duplicates. After the cut, slide left to starts in the same way.
 
-Only the two kept sites can now be off the endpoint list. On each side, shortest paths through endpoints joined by budget-feasible gaps give the fewest anchored steps. Try the adjoining anchor and endpoint cell for each kept site, including singleton cells. Use the constraints inside each cell, allowing its boundaries: endpoints that coincide with a site drop out. The three joining gaps bound the two sites and their sum, so interval intersection gives their positions. Take the shortest feasible chain and sum counts across old gaps. For rational data, binary search recovers the exact least budget using at most \(k\) additions.\footnote{Scale endpoints and cuts to integers. Each choice leaves three variables with coefficients \(0,\pm1\); vertex denominators are at most five by Hadamard's bound. All local optima, hence their maxima, lie on a \(1/60\) grid. Binary search takes polynomially many bit operations with the polynomial number of anchor and cell choices.}
+Only the two sites at the cut may need freely chosen locations. On each side, shortest paths through endpoints joined by budget-feasible gaps give the fewest anchored steps. Try the adjoining anchor and endpoint cell for each kept site, including singleton cells. Closing a cell is safe: at its boundary a constraint can only drop out. The three joining gaps bound the two sites and their sum, so interval intersection gives their positions. Take the shortest feasible chain and sum counts across old gaps. For rational data, binary search recovers the exact least budget using at most \(k\) additions.\footnote{Scale all input values and cuts to integers. Each choice leaves three variables with coefficients \(0,\pm1\); vertex denominators are at most five by Hadamard's bound. All local optima, hence their maxima, lie on a \(1/60\) grid. For \(N\) input values there are \(O(N^4)\) anchor and cell choices per gap; binary search uses polynomially many bits and steps.}
 
 \clearpage
 \section{One target under different sensors}
@@ -113,13 +113,13 @@ For \(g(x)=x\), cost increases with distance from zero. The upper and lower edge
        V(D)=r^2/2 \simeq 0.315,\qquad
        V(A)=s^2/2 \simeq 0.485 .
 \]
-The loss persists even when the format can represent a rational arbitrarily close to \(b\).
+For any polynomial cost, its infimum on the strictly wrong states is its minimum on their closure when the set is nonempty. Here the first crossing at \(s\) sets the full value; the earlier contacts at \(\pm r\) set the rational value.
 
 \paragraph{Changing the calibration.}
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
 \paragraph{Reading the sensor comparison from two states.}
-Under either calibration, a loss comes down to a pair of states. For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
+Two states suffice to read this comparison. For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
 \begin{align*}
  V(A)&=\inf_{\Delta>2\eps} w,\\
  V(D)&=\min\!\left\{V(A),\
