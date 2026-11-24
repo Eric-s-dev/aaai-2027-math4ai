@@ -87,23 +87,23 @@ Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapes
 \end{proof}
 
 \paragraph{The two states that certify a loss.}
-The same proof gives another way to read the test. For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
+For a pair \(x,y\), write \(w=\max\{p(x),p(y)\}\) for the first threshold at which both states enter \(K_t\), \(\Delta=f(x)-f(y)\) for their target difference, and \(m=(f(x)+f(y))/2\) for their midpoint. Then
 \begin{align*}
  V(A)&=\inf_{\Delta>2\eps} w,\\
  V(D)&=\min\!\left\{V(A),\
            \inf_{\Delta=2\eps,\, m\notin\Q} w\right\}.
 \end{align*}
-An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at which \(B_t\cap S\) is empty: below \(V(S)\) some report scores above \(t\), and above \(V(S)\) none is correct on \(K_t\). The most widely separated targets on \(K_t\) are attained. If their distance exceeds \(2\eps\), they rule out every center. If it equals \(2\eps\), their midpoint is the only center. These two cases give the two formulas. At a fixed missing midpoint the cheapest such pair has cost \(R(a)\).
+An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at which \(B_t\cap S\) is empty: below \(V(S)\) some report scores above \(t\), and above \(V(S)\) none is correct on \(K_t\). The extreme targets on \(K_t\) rule out every center if their distance exceeds \(2\eps\). At equality their midpoint is the only center. At a fixed missing midpoint the cheapest such pair has cost \(R(a)\).
 
 \paragraph{Computing the test.}
 For nonconstant polynomial \(p\), the edge roots split \(I\) into valid and strictly wrong intervals. To find \(J(a)\), minimize \(p\) on the closure of each wrong interval using its endpoints and interior stationary points. In Figure~\ref{fig:band}, \(\pm r\) enter the edge test but lie outside these closures.
 
-\paragraph{Can a monotone display preserve a whole table?}
-For a finite set of display values and a finite table of closed acceptance intervals, every two intersecting rows must share a display value (include each row paired with itself). Otherwise a reading in their overlap has no valid output. This condition also suffices.
+\paragraph{Where should a display switch?}
+For a finite display and a finite table of closed acceptance intervals, check that every two intersecting rows share a display value, including each row paired with itself. Otherwise no rule preserves every test a reading passes.
 
-Mark each display value and each row's left endpoint on the number line. Round a reading down to the last mark at or below it, then up to the first display value at or above that mark. Below all marks, return the smallest display value. Both steps are nondecreasing and fix display values. For a reading in \([L,U]\), the chosen mark \(m\) lies between \(L\) and the reading. If \(m\) needs rounding up, a row starts there. Its overlap with \([L,U]\) contains a display value in \([m,U]\), so the output stays in the row.
+Consider adjacent display values \(d<e\). In the open gap, let \(\alpha\) be the largest right endpoint of a row (default \(d\)), and \(\beta\) the smallest left endpoint (default \(e\)). A row ending in the gap must contain \(d\), and one starting there must contain \(e\). If \(\beta\le\alpha\), two rows would meet entirely inside the gap, so the check guarantees \(\alpha<\beta\). A monotone rule that fixes display values must return \(d\) through \(\alpha\) and \(e\) from \(\beta\) onward. Between them every row accepting the reading contains both outputs. Thus the switch can be anywhere in \([\alpha,\beta]\), independently in each gap. At an interior switch either output is valid.
 
-With display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), this rule switches to \(1\) at \(0.8\) and to \(2\) at \(2\). Nearest rounding sends \(1.7\) to \(2\) and loses the first row. To check nearest rounding with fixed ties, check that both endpoints round inside their row. Monotonicity makes this test exact. EBU Tech~3341 (Table~1, cases~1--14) passes because its loudness interval endpoints are already on the permitted one-decimal grid.
+Use nearest rounding on \((\alpha,\beta)\), with ties fixed. This preserves the table and minimizes absolute error at each reading because the outputs on both sides are forced. For display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), half-up rounding can switch at \(0.5\) as usual. In the second gap the closest valid rule still displays \(1\) at \(1.8\) and switches to \(2\) immediately above it. In EBU Tech~3341 (Table~1, cases~1--14), all loudness interval endpoints are displayable, so ordinary nearest rounding works throughout those tests.
 
 \clearpage
 \section{One target under different sensors}
