@@ -18,7 +18,7 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-A hidden state determines a Gaussian observation mean and a scalar target to be reported within a fixed tolerance. Can we restrict the report to rational numbers without changing the best information value? In one example, allowing a single irrational answer raises the value from \(0.315\) to \(0.485\), even with direct observations of the mean. We give an exact test for a known sensor. At each candidate answer, compare the infimum cost of a strictly wrong state with the larger of the two minimum edge costs. If rounding loses value, exactly one candidate accounts for the loss, and the two edge costs give the best remaining value. Changing the sensor can remove the loss while leaving the target and its tolerance intact.
+A hidden state determines a Gaussian observation mean and a scalar target to be reported within a fixed tolerance. Can we restrict the report to rational numbers without changing the best information value? In one example, allowing a single irrational answer raises the value from \(0.315\) to \(0.485\), even with direct observations of the mean. We give an exact test for a known sensor. At each candidate answer, compare the infimum cost of a strictly wrong state with the larger of the two minimum edge costs. If rounding loses value, exactly one candidate accounts for the loss, and the two edge costs give the best remaining value. For a fixed finite display, the least tolerance increase that recovers the original value is the distance from the missing answer to its nearest display value.
 \end{abstract}
 
 \section{How much can rounding cost?}
@@ -128,8 +128,13 @@ Two states suffice to read this comparison. For a pair \(x,y\), write \(w=\max\{
 Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnothing\}\). On \(K_t\) a target span greater than \(2\eps\) excludes every center. At equality only the midpoint survives. For a fixed missing midpoint \(a\), the cheapest such pair costs \(R(a)\).
 
 \newpage
+\paragraph{How much slack restores the lost value?}
+Vary the tolerance \(e>0\). The real-report value \(U(e)=\inf_{\Delta>2e}w\) is right-continuous. By compactness its left limit is \(U(e-)=\min_{\Delta\ge 2e}w\), with empty minimum infinite. If \(L=U(e-)<U(e)\), a pair of cost \(L\) spans exactly \(2e\). At every threshold \(L\le t<U(e)\), that pair spans the full target range in \(K_t\). Its midpoint \(b\) is the only admissible center. If \(b\) is rational the rational value takes the full jump; if it is irrational the value stays at \(L\). The lower bound \(L\) always holds: any real center at tolerance \(e\! -\! h\) can be rounded within \(h>0\) at tolerance \(e\).
+
+Now fix a finite display \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). Until \(\rho\) reaches \(d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(L\). At \(d\), a nearest value covers the entire old band and scores at least \(U(e)\). In Figure~\ref{fig:band} the nearest tenth is \(0.5\): for \(0\le\rho<0.5-b\simeq0.02753\), tenths score at most \(r^2/2\) and real reports at least \(s^2/2\).
+
 \paragraph{When the rational value falls to zero.}
-How does losing all the information for a report affect what can be said after sampling? Keep the target in Figure~\ref{fig:band} and take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule may issue a number or abstain. At every state require the \emph{unconditional} probability of issuing a wrong number to be at most \(\delta\), with \(0<\delta\le1/2\). Measure its probability of issuing a number at the prespecified reference \(u=0\).
+To see a finite-sample consequence, keep the target and take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule reports or abstains. Require the unconditional probability of a wrong report to be at most \(0<\delta\le1/2\) at every state. Measure reporting probability at \(u=0\).
 
 The states \(-r,0,r\) now have identical laws. Any report below \(b\) is wrong at \(r\), so such reports have total probability at most \(\delta\) at zero as well. Reports above \(b\) likewise have probability at most \(\delta\) by considering \(-r\). If \(b\) is omitted, the reporting probability is at most \(2\delta\) for every \(n\). This bound is attained using only rational reports. Randomly issue \(0\) and \(1\) with probability \(\delta\) each, and otherwise abstain. Their correctness bands cover the whole target range \([-1,b+1]\subset[-1,2]\), so at most one of the two reports is wrong at any state.
 
@@ -138,7 +143,7 @@ If \(b\) is allowed, let \(\gamma=J(b)>0\): the wrong-state closure \([s,1]\) mi
  \pi_n(D)&=0.10 &&\text{for every }n,\\
  \pi_n(D\cup\{b\})&\ge0.95 &&\text{for }n\ge (4/\gamma)\log 40 .
 \end{align*}
-The second probability tends to one. The \(10\%\) cap is exact at each sample size. The \(95\%\) level is one choice of power.
+The \(10\%\) cap is exact at each sample size. With \(b\), power tends to one.
 
 \clearpage
 \section{If the sensor is chosen later}
@@ -166,10 +171,10 @@ where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge 
 The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. Section~3 already gives a strict loss with a linear mean.
 
 \paragraph{Where the distinction matters.}
-Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Paruchuri and Chatterjee (2023) also allow the center to be chosen from a discretized output set and minimize the resulting worst-case radius. Here the radius is fixed by the reporting requirement. We ask at what information cost a dense output set first fails to supply a center. The extra possibility for a dense output format is that at a given cost the range has width \emph{exactly} \(2\eps\) and its unique center is missing. Theorem~\ref{thm:fixed} prices that event using the sensor. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For this target, \(\eps=1\) is the only positive rational tolerance at which any sensor can exhibit a loss. If the tolerance can be enlarged by any \(\rho>0\), a rational report within \(\rho\) of an exact center retains all the states it covered. The cost here comes from imposing the original closed tolerance exactly.
+Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Paruchuri and Chatterjee (2023) also allow the center to be chosen from a discretized output set and minimize the resulting worst-case radius. Here the radius is fixed by the reporting requirement. We ask at what information cost a dense output set first fails to supply a center. The extra possibility for a dense output format is that at a given cost the range has width \emph{exactly} \(2\eps\) and its unique center is missing. Theorem~\ref{thm:fixed} prices that event using the sensor. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For this target, \(\eps=1\) is the only positive rational tolerance at which any sensor can exhibit a loss. For a fixed display, Section~3 gives the exact slack needed to recover the original value.
 
 \section*{AI Use Statement}
-OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. A fresh model reviewer read an earlier draft and suggested the degree lower bound and the sharp reporting probability.
+OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. Model reviewers suggested the degree lower bound and the sharp reporting probability, and checked the tolerance argument.
 
 \section*{References}
 David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
