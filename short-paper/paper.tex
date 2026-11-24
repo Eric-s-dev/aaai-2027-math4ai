@@ -98,7 +98,8 @@ An empty infimum is infinite. Indeed \(V(S)\) is the infimum of thresholds at wh
 \paragraph{Computing the test.}
 For nonconstant polynomial \(p\), the edge roots partition \(I\) into intervals on which \(a\) is either valid or wrong. Take the closure of each strictly wrong interval and minimize \(p\) there using its endpoints and interior stationary points. Their least value is \(J(a)\). This explains a distinction in Figure~\ref{fig:band}: states \(-r\) and \(r\) enter the edge test, although strictly wrong states for \(b\) can approach neither point.
 
-A useful shortcut follows for monotone polynomial targets. Their two extremal values are rational endpoint values, so \(P\) is empty at every rational tolerance. Every continuous sensor then preserves the full supremum under rational reporting.
+\paragraph{When is it safe to round to the display grid?}
+Check whether both endpoints of every closed acceptance interval are displayable. If so, rounding to the nearest display value keeps every interval the report already satisfies (its endpoint is closer than any value beyond it), so the best score is preserved for any sensor. For example, the one-decimal loudness format in EBU Tech~3341 passes this check for Table~1, cases~1--14, including the two programme excerpts with an accepted range of \([-23.1,-22.9]\)~LUFS.
 
 \clearpage
 \section{One target under different sensors}
@@ -165,6 +166,8 @@ OpenAI Codex assisted with the examples, proofs, literature comparison, manuscri
 
 \section*{References}
 David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
+\par\medskip\noindent
+European Broadcasting Union. \href{https://tech.ebu.ch/docs/tech/tech3341.pdf}{\emph{EBU Mode} metering to supplement loudness normalisation}. Tech~3341, 2023, Sections~2.8--2.9.
 \par\medskip\noindent
 Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
 \par\medskip\noindent
