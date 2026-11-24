@@ -97,16 +97,16 @@ Use \(\inf\varnothing=+\infty\). By the proof, \(V(S)=\inf\{t:B_t\cap S=\varnoth
 
 For polynomial \(p\), compute \(J(a)\) by minimizing \(p\) on the closures of the wrong intervals cut out by the band-edge roots.
 
-\paragraph{Where should one extra display value go?}
-For a finite table of closed acceptance intervals, assume every intersecting pair of rows, including self-pairs, shares a display value. Between adjacent display values \(d<e\), let \(\alpha\) be the largest row end strictly inside the gap (default \(d\)), and \(\beta\) the smallest row start there (default \(e\)). Rows ending there contain \(d\), and rows starting there contain \(e\). The pairwise check forces \(\alpha<\beta\). A safe monotone display fixing \(d,e\) must round down through \(\alpha\) and up from \(\beta\). In between, either output is valid, so use nearest rounding. With \(m=(d+e)/2\), the worst excess absolute error over nearest rounding at the same reading is
+\paragraph{Which display values should we add?}
+For a finite table of closed acceptance intervals, assume every intersecting pair of rows (including self-pairs) shares an original display value. Measure excess absolute error against nearest rounding on the \emph{final} display at the same reading. In a gap between adjacent values \(a<b\), each row end \(r\) strictly inside forces a safe monotone display to round down through \(r\). Each row start \(l\) inside forces it to round up from \(l\). The pairwise check keeps the forced regions disjoint. Use nearest rounding elsewhere and keep display values fixed. The worst excess in the gap is the largest of
 \[
- F(d,e)=2\max\{0,\alpha-m,m-\beta\}.
+     0,\quad 2r-a-b,\quad a+b-2l
 \]
-Choosing the farther value at \(x\) costs \(2|x-m|\) extra. The table pays the largest gap cost.
+over its interior ends and starts, since using the farther value costs twice the distance to the midpoint. In EBU Tech~3341 (Table~1, cases~1--14) all loudness endpoints are displayable, so the excess is zero.
 
-After adding \(z\), compare both rules on the \emph{enlarged} display. For an insertion in \((d,e)\), replace \(F(d,e)\) by \(\max\{F(d,z),F(z,e)\}\). Other gaps keep their costs, so only splitting a unique worst gap can improve the table. Between consecutive row endpoints, the two new costs are maxima of affine terms in \(z\) with slopes \(0,\pm1\). Test the row endpoints themselves (a displayable endpoint drops its constraint) and any interior crossing of the largest rising and falling terms. Together with keeping the original display, these candidates attain the minimum.
+Greedy insertion can fail at the second slot. Start with \(0,20\) and rows \([0,8]\), \([0,16]\), \([17,20]\). For one insertion \(8<z<16\), the table cost is \(\max(16-z,z-14)\), minimized at \(15\) with cost \(1\). Placements outside this interval cost at least \(2\) by the gap formula. With \(15\) fixed, both gaps cost \(1\), at readings \(8\) and \(17\). A second insertion can repair only one gap. Insert \(6,13\) together. The new midpoints \(3,9.5,16.5\) let every row keep both endpoints under nearest rounding, for zero excess.
 
-With display values \(0,1,2\) and rows \([0,1.8]\), \([0.8,2]\), the cost is \(0.6\) at \(1.8\). Adding any \(z\in[1.6,1.8]\) reduces it to zero. The midpoint of \(z\) and \(2\) is then at least \(1.8\), and \(z\) itself is accepted by both rows. EBU Tech~3341 (Table~1, cases~1--14) already has displayable loudness endpoints and costs zero without an extra value.
+For \(k\) slots, place the old values in a sorted list with \(k\) extra entries. Repeats allow unused slots. For each adjacent pair \(a,b\), a row end \(r\) must satisfy at least one of \(r\le a\), \(r\ge b\), or \(2r-a-b\le T\). Apply the same test to row starts with \(a+b-2l\le T\) as the third option. Each choice of old positions and inequality branches gives a linear program minimizing \(T\ge0\). The least feasible optimum gives the joint locations and their worst excess.
 
 \clearpage
 \section{One target under different sensors}
