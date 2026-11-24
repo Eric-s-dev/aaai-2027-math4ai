@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Which Answers Must Be Kept Exactly?\\[4pt]\large Supplement: Designing a Finite Display}
+\author{Ruize Sun}
+\date{}
+\begin{document}
+\maketitle
+A reading passes a row if it lies in the row's closed interval. Given finitely many rows and a finite nonempty display, assume that every intersecting pair of rows, including a row paired with itself, shares an old display value. A safe rounding rule retains every row that the reading passes. We require the rule to be monotone and to fix all display values. We may add at most \(k\) values. At each reading the benchmark is its distance to the nearest value on the \emph{enlarged} display.
+
+\paragraph{What a gap costs.}
+Let \(x<y\) be adjacent display values. A row ending at \(r\in(x,y)\) contains \(x\), so rounding must go left through \(r\). A row starting at \(l\in(x,y)\) contains \(y\), so rounding must go right from \(l\). Every interior end precedes every interior start: otherwise their two rows would intersect without a shared display value. Thus the forced regions are disjoint. Use nearest rounding elsewhere, breaking ties toward the forced side when necessary. The rule is safe and monotone, and its worst excess is at most \(T\ge0\) exactly when
+\[
+  x+y\ge 2r-T\quad\hbox{for each interior end},\qquad
+  x+y\le 2l+T\quad\hbox{for each interior start}.
+\]
+Indeed, using the farther neighbor costs twice the distance to the midpoint. Endpoints equal to a display value impose no constraint. Outside the old display range, saturation to the nearest extreme is safe and costs zero excess. Additions outside the range cannot improve an old interior gap. Old gaps can therefore be solved independently at fixed \(T\).
+
+\paragraph{Why two locations suffice.}
+In one old gap \((d,e)\), split the ends from the starts at a point \(c\) halfway between the last end and the first start. Use \(d\) or \(e\), respectively, for an empty group. In any feasible chain retain its adjacent values \(a\le c\le b\); if the chain contains \(c\), take \(a=b=c\). Push each added value before \(a\) right to the first end at or above it, stopping at \(a\). Keep \(d\) fixed and merge duplicates. For each new gap, take the last original value mapped to its left boundary and the next original value. Every end strictly inside the new gap was inside that original gap: the right boundary moved without crossing an end. The sum of its boundaries only increased, which relaxes the end constraints. The suffix after \(b\) can likewise be pushed left onto starts or \(b\). Only \(a,b\) can now lie away from row endpoints or old values.
+
+\paragraph{Finding the fewest additions.}
+Form an ordered graph on \(d\) and the ends, joining each increasing pair that satisfies the gap constraints. Shortest paths give the fewest steps to each possible last anchor \(p\). Repeat backwards from \(e\) on the starts to obtain the first suffix anchor \(s\). For each \(p,s\), locate \(a\in[p,c]\) and \(b\in[c,s]\) in cells cut out by the respective row endpoints and the cut. Enumerate singleton cells as well as consecutive open cells. For fixed cells the three gaps \((p,a),(a,b),(b,s)\) constrain \(a\), \(a+b\), and \(b\), respectively. Only the largest interior end and the smallest interior start in each gap matter. Use the constraints at cell interiors on their closures: a row endpoint that coincides with a site at the boundary drops its constraint. Singleton cells recover all boundary choices.
+
+Intersect the permitted sum interval with the sum of the permitted individual intervals. From any common sum \(v\), choose \(a=\max(a_{\min},v-b_{\max})\), then \(b=v-a\). Join the paths, merge repeated values and keep the shortest feasible chain. Every optimal chain has the form proved above, including its exact singleton choices when locations coincide. Summing the required additions across old gaps gives the minimum count at budget \(T\) and one attaining placement. With \(N\) input values there are \(O(N^4)\) choices of neighboring anchors and cells in a gap, and checking a choice and recovering its chain takes polynomial time.
+
+\paragraph{Recovering the exact cost for a slot budget.}
+For rational inputs let \(D\) be the least common multiple of the coordinate denominators. Scaling by \(2D\) makes the cuts and all input values integral. For fixed cells and paths, the only free variables are \(a,b,T\). The inequalities have integer right sides and coefficients in \(\{0,\pm1\}\), including the lower bounds on \(T\) for the anchor paths. A finite upper bound is the cost of the old display. A minimizing vertex therefore has denominator at most five by Hadamard's bound on its three-by-three determinant. Closing the cells can merge sites without using an extra slot. Consequently each local optimum belongs to the scaled \(1/60\) grid, as does the maximum across gaps for any allocation of slots. Binary search for the least grid budget whose minimum count is at most \(k\) returns the exact optimum; the decision procedure returns its locations. Both the bit length of \(D\) and the number of search steps are polynomial in the input size.
+
+\paragraph{Checking the three-row example.}
+For old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), an insertion \(8<z<16\) gives worst excess \(\max(16-z,z-14)\). For \(z\le8\) the end at 16 forces excess at least 4; for \(z\ge16\) the start at 17 forces at least 2 if \(z<17\), and the end at 16 forces at least 12 if \(z\ge17\). These bounds concern insertions inside the old range. Thus the unique best single addition is 15. The excess is one in each of the resulting gaps, so a second addition can fix only one gap. Adding 16 and 17 together gives zero excess. At budgets 0, 1 and 12, respectively, the minimum counts are 2, 1 and 0.
+\end{document}
