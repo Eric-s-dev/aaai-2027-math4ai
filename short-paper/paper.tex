@@ -18,124 +18,93 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-Two hidden states can produce the same Gaussian observations and agree on just one acceptable numerical report. We give an integer-polynomial example where that report is irrational and rounding it to any precision destroys all its information value. For a known sensor, we derive an exact test for this loss and compute the best score left after rounding from the two edges of the tolerance band. If the sensor has yet to be chosen, a finite rule suffices: keep the admissible irrational midpoints of peaks and troughs exactly two tolerances apart. Every entry is necessary for a guarantee across rational polynomial sensors; a single cubic can witness the cost of omitting any chosen entry. The results concern scalar polynomial targets, rational reference states and exact closed rational tolerances.
+Suppose we observe a noisy Gaussian mean and must report a function of that mean to a fixed tolerance. Can we restrict the report to rational numbers without changing the best information value? In one example, allowing a single irrational answer raises the value from \(0.315\) to \(0.485\), even with direct observations of the mean. We give an exact test for a known sensor. Check the two edges of the tolerance band at finitely many candidate answers. If rounding loses value, exactly one candidate accounts for the loss, and the two edge costs give the best remaining value. Changing the sensor can remove the loss while leaving the target and its tolerance intact.
 \end{abstract}
 
-\section{Which answers can be rounded?}
-An estimate usually comes with two precisions. The scientific tolerance specifies how far the report may be from the target. The number of digits in the report specifies which answers are available. Making this second precision arbitrarily fine can still destroy all the evidence for an answer. Figure~\ref{fig:band} shows the simplest way to see why: two states have identical observations, and their acceptable reports touch at a single number.
+\section{How much can rounding cost?}
+Suppose \(Y\sim N(x,1)\). Even with this familiar measurement, requiring a numerical report to have finitely many digits can have a statistical cost that persists at every precision. Figure~\ref{fig:band} gives an example. At the reference mean zero, the best report protects against every rival mean out to distance \(0.985\) (rounded). Rounding that report in either direction exposes a rival only \(0.794\) away. Under Gaussian noise the information per observation is half the squared distance. Rounding therefore costs about \(35\%\) of the best information value. The target and sensor in this example both have integer coefficients.
 
-Poiani et al.\ (2026, Appendix~F.1) explain why an answer grid can discard every locally identifiable report. This leaves two decisions for someone implementing a reporting format. Given a sensor, will rounding actually cost anything? Section~\ref{sec:fixed} computes the loss and compares two sensors observing the same target. If several sensors must share a format, which exact reports must it support? Theorem~\ref{thm:converse} gives the smallest list for that guarantee.
+\paragraph{What counts as a rival?}
+A state \(x\in I=[-1,1]\) gives observations \(N(g(x),1)\) and a target \(f(x)\). A report \(a\) is correct at \(x\) when \(|f(x)-a|\le\eps\). Fix a reference \(u\in I\). Its acceptable reports form \(A=[f(u)-\eps,f(u)+\eps]\). A rival for \(a\) is any state where that report is strictly wrong. The cost of distinguishing \(u\) from a rival \(x\) is the per-observation Kullback--Leibler divergence \(p(x)=(g(x)-g(u))^2/2\). For a set \(S\subseteq A\) of available reports, define
+\[
+ J(a)=\inf_{|f(x)-a|>\eps}p(x),\qquad
+ V(S)=\sup_{a\in S}J(a).
+\]
+An answer correct everywhere has score \(+\infty\). Our comparison is between all real reports and \(D=A\cap\Q\). The latter even allows exact fractions. A strict loss for \(D\) persists for every finite decimal precision.
 
-\paragraph{What a report is worth.}
-A hidden state \(x\in I=[-1,1]\) determines two quantities. We observe a draw from \(N(g(x),1)\) and want to report the scalar \(f(x)\) to within \(\eps>0\). At a fixed reference state \(u\), every answer in \(A=[f(u)-\eps,f(u)+\eps]\) is correct. How hard would it be to distinguish \(u\) from a state at which a chosen answer \(a\) is wrong? The per-observation Kullback--Leibler divergence between their laws is \(p(x)=(g(x)-g(u))^2/2\). The least divergence over those rival states gives the static score
-\begin{align*}
- J(a)&=\inf\{p(x): x\in I,\ |f(x)-a|>\eps\},\\
- V(D)&=\sup_{a\in D}J(a),\qquad D\subseteq A .
-\end{align*}
-Zero means that wrong states can have identical or arbitrarily close observation laws. A positive value means they are separated in divergence. We put \(\inf\varnothing=+\infty\): an answer correct everywhere needs no observations. A state at distance \emph{exactly} \(\eps\) accepts the answer. This last convention drives the example.
+\paragraph{What was already known?}
+Poiani et al.\ (2026, Appendix~F.1.1) give a Gaussian mean example where a finite net misses the best answer. In their example an increasingly fine mesh recovers the value at an interior mean. Appendix~F.1.2 also warns that a grid can discard every locally identifiable answer. Our question is how to decide, for a specified sensor and target, whether the \emph{entire dense set} of rational reports loses value and exactly how much it loses. In the opening example every state has a different observation law, and the best rational score is strictly positive.
 
 \begin{figure}[!t]
 \centering
-\begin{tikzpicture}[x=2.55cm,y=1.05cm,font=\small]
+\begin{tikzpicture}[x=2.63cm,y=1.10cm,font=\small]
 \def\bb{0.47247039}
 \fill[curve!8] (-1,{\bb-1}) rectangle (1,{\bb+1});
 \draw[gray,dashed] (-1,{\bb-1}) -- (1,{\bb-1});
 \draw[gray,dashed] (-1,{\bb+1}) -- (1,{\bb+1});
-\draw[gray!60,->] (-1.05,0) -- (1.07,0) node[right] {\(x\)};
-\draw[curve,very thick,samples=150,domain=-1:1,smooth,variable=\x]
+\draw[gray!65,->] (-1.05,0) -- (1.1,0) node[right] {\(x\)};
+\draw[curve,very thick,samples=160,domain=-1:1,smooth,variable=\x]
 plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \fill[contact] (-.7937,{\bb-1}) circle (1.8pt) node[below] {\(-r\)};
-\fill[contact] (0,0) circle (1.8pt) node[below] {\(0\)};
 \fill[contact] (.7937,{\bb+1}) circle (1.8pt) node[above] {\(r\)};
+\fill[curve] (.98455,{\bb-1}) circle (1.8pt) node[right] {\(s\)};
 \node[left] at (-1,{\bb+1}) {\(b+1\)};
 \node[left] at (-1,{\bb-1}) {\(b-1\)};
-\node[above] at (-.42,.71) {\(f(x)\)};
+\node[above] at (-.33,.45) {\(f(x)\)};
 \end{tikzpicture}
-
-\begin{tikzpicture}[x=2.55cm,y=.70cm,font=\small]
-\draw[gray!65,->] (-1.02,-.01) -- (1.10,-.01) node[right] {\(a\)};
-\draw[curve,very thick] (-1,0) -- (1,0);
-\draw[densely dotted,gray] (.47247,0) -- (.47247,1);
-\draw[curve,fill=white,thick] (.47247,0) circle (2.2pt);
-\fill[contact] (.47247,1) circle (2.3pt) node[right] {\(J(b)>0\)};
-\node[left] at (-1,0) {\(0\)};
-\node[below] at (-1,0) {\(-1\)}; \node[below] at (.47247,0) {\(b\)};
-\node[below] at (1,0) {\(1\)}; \node[above] at (-.5,.13) {\(J(a)\)};
-\end{tikzpicture}
-\caption{At tolerance one, the band centered at \(b\) covers the targets of all three marked states, which have the same observation law. Moving the band left uncovers \(r\); moving it right uncovers \(-r\). Below, the open circle marks the missing point on the zero line. The dot indicates its positive score (height schematic).}
+\caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Moving the band left immediately excludes \(r\). Moving it right excludes \(-r\).}
 \label{fig:band}
 \end{figure}
 
-\paragraph{A case where rounding works.}
-Take \(g(x)=f(x)=x\), \(u=0\), and \(0<\eps<1/2\). For \(|a|\le\eps\), the closest wrong states approach the nearer of \(a-\eps\) and \(a+\eps\) from outside. Thus \(J(a)=(\eps-|a|)^2/2\). A finite mesh that misses zero loses some value, and any sequence tending to zero recovers it. Our next example keeps the noise model and changes the two polynomials.
+\section{A test for a known sensor}
+Assume \(f\) is a nonconstant rational polynomial, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
 
-\section{One bad tolerance}
-Take \(u=0\) and the following pair of polynomials:
-\begin{align*}
- g(x)&=x(1-4x^6),\\
- f(x)&=x^2(1-x^6)+x^3(3-4x^6).
-\end{align*}
-The target derivative factors as \(f'(x)=(2+9x)g(x)\). Put \(r=2^{-1/3}\) and \(b=3r^2/4\). Then \(0<b<1\) and \(b\) is irrational. The three states \(-r,0,r\) have the same observation law, yet their targets are \(b-1,0,b+1\), respectively.
-
-At tolerance one the two outer states have acceptable answer intervals \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). Every \(a<b\) is wrong at \(r\), and every \(a>b\) is wrong at \(-r\). Hence \(J(a)=0\) in both cases.
-
-Why does \(b\) actually have positive value? Sharing an answer at the three zeros alone would allow wrong states to approach a zero. Here \(f\) has a strict local minimum at \(-r\) and a strict local maximum at \(r\), by the sign of \(f'\). Near each contact, the target stays in the band of Figure~\ref{fig:band}. At zero it lies strictly inside. The closure of the wrong states thus misses every zero of \(g\), and it is nonempty since \(f(1)=-1<b-1\). The continuous function \(g^2/2\) has a strictly positive minimum on this compact closure. Consequently,
+Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
 \[
- V(A\cap\Q)=0<J(b)=V(A)<\infty .
+ c_\pm(a)=\min_{f(x)=a\pm\eps}p(x),\qquad
+ R(a)=\max\{c_+(a),c_-(a)\}.
 \]
+Each minimum runs over \emph{all} roots on its edge, including points where the target crosses the edge.
 
-\section{When two extrema pin an answer}
-An information threshold turns the question into interval geometry. Fix a report that achieves a positive score and take a threshold strictly below it. Every state cheap enough to confuse with the reference must accept the report. If the targets of these states fit inside a band with room to spare, the band can move a little and a dense set supplies another center. If the band fits exactly, its center is forced. The next result identifies that center using the target alone.
-
-Let \(f\) be a nonconstant polynomial, and write \(H\) and \(L\) for its sets of local maximum and local minimum \emph{values} on \(I\). Endpoints count according to their one-sided behavior. For a tolerance \(\eps>0\) form
+\begin{theorem}[Fixed-sensor criterion]\label{thm:fixed}
+\(V(D)<V(A)\) if and only if some \(a\in P\) satisfies \(R(a)<J(a)\). This \(a\) is unique. Keeping it gives \(V(A)=J(a)\). Omitting it leaves
 \[
- M_\eps=A\cap\big((H-\eps)\cap(L+\eps)\big).
+             V(D)=V(A\setminus\{a\})=R(a).
 \]
-Each member is the midpoint of a maximum value and a minimum value exactly \(2\eps\) apart. The extrema may occur in either spatial order.
-
-\begin{theorem}[Sufficiency]\label{thm:cover}
-If \(D\subseteq A\) is dense in \(A\), then \(V(D\cup M_\eps)=V(A)\) for every continuous \(p\ge0\) with \(p(u)=0\).
 \end{theorem}
 
 \begin{proof}
-Take \(a\in A\) with \(J(a)>0\), and any finite \(0<t<J(a)\). On the compact set \(K=\{x:p(x)\le t\}\), put \(h=\max_K f\) and \(\ell=\min_K f\). The answers correct everywhere on \(K\) form the interval
+At cost \(t\ge0\), collect the states \(K_t=\{x:p(x)\le t\}\) that could cheaply refute a report. This compact set contains \(u\). Let \(h_t,\ell_t\) be its largest and smallest target values. The reports correct on all these states form the interval
 \[
- B=\bigcap_{x\in K}[f(x)-\eps,f(x)+\eps]=[h-\eps,\ell+\eps].
+ B_t=[h_t-\eps,\ell_t+\eps]\subseteq A,
 \]
-It contains \(a\), and \(B\subseteq A\) because \(u\in K\). Every \(b'\in B\) has \(J(b')\ge t\). If \(B\) has positive length, it contains a member of \(D\).
+read as empty if its endpoints are reversed. Every report in \(B_t\) scores at least \(t\); every report outside it scores at most \(t\).
 
-Otherwise \(h=a+\eps\) and \(\ell=a-\eps\). Choose finite \(s\) with \(t<s<J(a)\). The relatively open set \(\{p<s\}\) contains \(K\), and \(a\) is correct throughout it. A point attaining \(h\) on \(K\) therefore has a neighborhood on which \(f\le h\); a point attaining \(\ell\) has one on which \(f\ge\ell\). Thus \(h\in H\), \(\ell\in L\), and \(a\in M_\eps\). In either case the enlarged set achieves at least \(t\). Taking all finite thresholds gives the claim, including \(J(a)=+\infty\); zero values require no approximation.
+Suppose \(V(D)<V(A)\). Choose \(a\) scoring above \(V(D)\) and any finite \(V(D)<t<J(a)\). Then \(a\in B_t\) and \(B_t\) contains no rational report. The only possibility is \(B_t=\{a\}\). Thus two states of cost at most \(t\) have targets \(a+\eps\) and \(a-\eps\). Each has a relative neighborhood of cost below \(J(a)\), throughout which \(a\) is correct. The upper contact is therefore a local maximum and the lower a local minimum. This proves \(a\in P\). Taking \(t\) down to \(V(D)\) gives \(R(a)\le V(D)<J(a)\).
+
+Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapest upper contact, and every report above \(a\) fails at the cheapest lower contact. Hence all other scores are at most \(R(a)\). For any \(0\le t<R(a)\), at least one edge is absent from \(K_t\), and the band centered at \(a\) covers \(K_t\). This makes \(B_t\) an interval of positive length. Some rational report in it scores at least \(t\). Hence \(V(D)=R(a)\), also when \(R(a)=0\) by nonnegativity. Only \(a\) can exceed this value.
 \end{proof}
 
-\section{Does my channel need this midpoint?}
-\label{sec:fixed}
-Suppose the sensor is already known. A peak and a trough can force a report, but their targets alone do not tell us how easily their states can be distinguished. There is a direct test for a strict loss of value.
+\paragraph{Computing the test.}
+For polynomial \(p\), the edge roots partition \(I\) into intervals on which \(a\) is either valid or wrong. Take the closure of each strictly wrong interval and minimize \(p\) there using its endpoints and interior stationary points. Their least value is \(J(a)\). This explains a distinction in Figure~\ref{fig:band}: states \(-r\) and \(r\) enter the edge test, although strictly wrong states for \(b\) can approach neither point.
 
-Assume from here on that \(f\in\Q[x]\), \(u\in\Q\) and \(\eps\in\Q\). Write \(D=A\cap\Q\) and \(P=M_\eps\setminus\Q\). Every \(a\in P\) is interior to \(A\), whose endpoints are rational. Compute the cheapest state on each of the two band edges:
+\section{Two sensors, one target}
+Take \(u=0,\ \eps=1\) and
 \[
- c_{\pm}(a)=\min\{p(x): f(x)=a\pm\eps,\ x\in I\}.
+ f(x)=x^2(1-x^6)+x^3(3-4x^6).
 \]
-Write \(R(a)=\max\{c_+(a),c_-(a)\}\). The minimum on each edge ranges over \emph{all} its roots. A single cheap root suffices to refute a rounded report.
+Write \(r=2^{-1/3}\), \(b=3r^2/4\). The derivative \(f'(x)=(2+9x)x(1-4x^6)\) makes the geometry in Figure~\ref{fig:band} explicit. At \(-r\) the target has a local minimum \(b-1\); at \(r\) it has a local maximum \(b+1\). The other stationary and endpoint values are rational: \(f(0)=0\), \(0<f(-2/9)<1\), \(f(-1)=1\), and \(f(1)=-1\). Thus \(P=\{b\}\). On \((r,1)\) the target decreases strictly and crosses \(b-1\) at a unique \(s\). Reading the intervening monotone pieces gives the full upper-edge set \(\{r\}\), lower-edge set \(\{-r,s\}\), and strictly wrong set \((s,1]\).
 
-\noindent\textbf{Fixed-channel criterion.}
-The restriction to \(D\) loses value if and only if some \(a\in P\) satisfies \(J(a)>R(a)\). In that case \(a\) is unique, and
+\paragraph{Direct observations.}
+For \(g(x)=x\), cost increases with distance from zero. The upper and lower edges both have cheapest cost \(r^2/2\), whereas \(J(b)=s^2/2\). Theorem~\ref{thm:fixed} gives the exact values
 \[
-                 V(A)=J(a),\qquad V(D)=R(a).
+       V(D)=r^2/2 \simeq 0.315,\qquad
+       V(A)=s^2/2 \simeq 0.485 .
 \]
-Thus testing a finite list of fixed reports also gives the exact value attainable by rounded reports whenever there is a loss.
+The loss persists even when the format can represent a rational arbitrarily close to \(b\).
 
-\begin{proof}
-Every report \(z<a\) is wrong at a cheapest upper-edge state, so \(J(z)\le c_+(a)\). As \(z\) increases to \(a\),
-\[
-       J(z)\longrightarrow \min\{J(a),c_+(a)\}.
-\]
-For the upper bound, each strictly wrong state for \(a\) stays wrong for nearby \(z\). For the lower bound, suppose reports \(z_n\uparrow a\) have wrong states with scores at most \(t<\min\{J(a),c_+(a)\}\). Such states cannot fall below the band at \(z_n\), since they would then also be wrong at \(a\). By compactness a subsequence converges to \(x\) with \(f(x)\ge a+\eps\) and \(p(x)\le t\). Strict inequality in the target contradicts \(t<J(a)\); equality contradicts \(t<c_+(a)\). The right-hand limit follows the same way with \(c_-(a)\).
-
-If \(J(a)>R(a)\), every other real report scores at most \(R(a)\), and a rational sequence from the better side approaches that value. Conversely, if \(V(D)<V(A)\), Theorem~\ref{thm:cover} and finiteness of \(P\) give a candidate \(a\) with \(J(a)>V(D)\). Both one-sided limits are at most \(V(D)\) by rational density, so both edge costs are at most \(V(D)\). The first direction now applies, including when \(J(a)=+\infty\).
-\end{proof}
-
-\paragraph{Same target, different sensor.}
-At tolerance one, the example in Section~2 has \(P=\{b\}\): the stationary points are \(0,-2/9,-r,r\), and the only irrational extremal values are \(b\pm1\). For the original channel, both edge costs are zero, giving \(V(D)=0\). Now keep \(f,u,\eps\) fixed and use the mean \(g_1(x)=x(x-1)\). State \(1\) is wrong for \(b\) and has zero information, so \(J(b)=0\). The rational report \(-1/2\) strictly covers the targets of both zeros of \(g_1\), namely \(0,-1\). Its score is positive by compactness and finite because \(r\) is wrong. This time \(V(D)=V(A)>0\). The same symbolic midpoint is essential for the first sensor and dispensable for the second.
+\paragraph{Changing the calibration.}
+Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
 \section{Which midpoints are indispensable?}
 Now suppose the output format must be fixed before the sensor is selected. Which of the entries in \(P\) can safely be dropped? To find \(P\), evaluate \(f\) at its interior local extrema and its one-sided endpoint extrema. Match each peak value \(h\) to a trough value \(h-2\eps\). Keep the midpoint \(h-\eps\) if it belongs to \(A\) and is irrational. For degree \(d\), there are at most \(d+1\) state locations to inspect, and all values on the list are algebraic.
@@ -152,7 +121,7 @@ For a set of extra reports \(S\subseteq A\), the following statements are equiva
 \end{theorem}
 
 \begin{proof}
-Sufficiency follows from Theorem~\ref{thm:cover}. For necessity, take a listed midpoint \(a\) and select two contact states \(v,w\): a local maximum with \(f(v)=a+\eps\) and a local minimum with \(f(w)=a-\eps\). Every report below \(a\) fails at \(v\); every report above it fails at \(w\). We shall arrange for both states to look almost identical to \(u\).
+Sufficiency follows from Theorem~\ref{thm:fixed}. For necessity, take a listed midpoint \(a\) and select two contact states \(v,w\): a local maximum with \(f(v)=a+\eps\) and a local minimum with \(f(w)=a-\eps\). Every report below \(a\) fails at \(v\); every report above it fails at \(w\). We shall arrange for both states to look almost identical to \(u\).
 
 All three states have relative neighborhoods where \(a\) is correct. At \(v,w\) this follows from the indicated extrema and continuity. At \(u\) there is strict slack: both endpoints of \(A\) are rational, so the irrational \(a\in A\) is interior. Write \(F\) for the closure in \(I\) of the wrong states for \(a\). The cubic
 \[
