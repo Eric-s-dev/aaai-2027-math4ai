@@ -106,62 +106,42 @@ The loss persists even when the format can represent a rational arbitrarily clos
 \paragraph{Changing the calibration.}
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
-\section{Which midpoints are indispensable?}
-Now suppose the output format must be fixed before the sensor is selected. Which of the entries in \(P\) can safely be dropped? To find \(P\), evaluate \(f\) at its interior local extrema and its one-sided endpoint extrema. Match each peak value \(h\) to a trough value \(h-2\eps\). Keep the midpoint \(h-\eps\) if it belongs to \(A\) and is irrational. For degree \(d\), there are at most \(d+1\) state locations to inspect, and all values on the list are algebraic.
+\section{If the sensor is chosen later}
+The fixed-sensor test can discard entries from \(P\). A reporting format chosen before the sensor is known has to keep the entire list. The strength of this statement depends on the allowed degree of the sensor.
 
-\begin{theorem}[Necessity]\label{thm:converse}
-For a set of extra reports \(S\subseteq A\), the following statements are equivalent.
-\begin{enumerate}
-\item \(P\subseteq S\).
-\item For every single Gaussian channel of unit variance with rational polynomial mean, \(V(D\cup S)=V(A)\).
-\end{enumerate} In fact, for each \(a\in P\) and each \(0<\eta<1\), there is such a mean of degree at most three with
+\begin{theorem}[Sharp degree for strong separation]\label{thm:cubic}
+\(P\) is the smallest set of extra reports that preserves the full value for every rational polynomial Gaussian mean. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
 \[
- J(a)\ge 1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
+       J(a)\ge1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
 \]
+If \(a\) has a strictly wrong state, no sequence of means of degree at most two can achieve these bounds as \(\eta\downarrow0\).
 \end{theorem}
 
 \begin{proof}
-Sufficiency follows from Theorem~\ref{thm:fixed}. For necessity, take a listed midpoint \(a\) and select two contact states \(v,w\): a local maximum with \(f(v)=a+\eps\) and a local minimum with \(f(w)=a-\eps\). Every report below \(a\) fails at \(v\); every report above it fails at \(w\). We shall arrange for both states to look almost identical to \(u\).
+Choose a local maximum \(v\) at the upper edge of \(a\)'s band and a local minimum \(w\) at its lower edge. Near each of \(v,w\) the report is valid. It is also strictly valid at \(u\) since \(a\) is irrational and \(A\) has rational endpoints. The closure \(F\) of the strictly wrong states misses all three points. The cubic \((x-u)(x-v)(x-w)\) can therefore be scaled by a positive integer to have magnitude greater than two on \(F\). If \(F\) is empty this condition is vacuous. Replace \(v,w\) in the factors by nearby rationals. By uniform convergence the resulting rational cubic \(g\) can satisfy both \(|g|>\sqrt{2}\) on \(F\) and \(|g(v)|,|g(w)|<\sqrt{2\eta}\), with \(g(u)=0\). This gives the two asserted bounds, since any other report fails at \(v\) or \(w\). Omitting \(a\) can therefore cost value even if all other real reports are allowed. Keeping \(P\) suffices by Theorem~\ref{thm:fixed}.
 
-All three states have relative neighborhoods where \(a\) is correct. At \(v,w\) this follows from the indicated extrema and continuity. At \(u\) there is strict slack: both endpoints of \(A\) are rational, so the irrational \(a\in A\) is interior. Write \(F\) for the closure in \(I\) of the wrong states for \(a\). The cubic
+For the lower bound, suppose a mean of degree at most two gives the displayed separation. Theorem~\ref{thm:fixed} implies that \(a\) is the unique exceptional report and \(R(a)\le\eta\). Pick a cheapest root on each edge, now denoted \(v,w\). The polynomial \(h=g-g(u)\) vanishes at \(u\) and has magnitude at most \(\sqrt{2\eta}\) at \(v,w\). Interpolation at the three distinct nodes yields
 \[
- q(x)=(x-u)(x-v)(x-w)
+ \|h\|_{\infty,I}\le
+ \bigl(\|L_v\|_{\infty,I}+\|L_w\|_{\infty,I}\bigr)\sqrt{2\eta},
 \]
-has no zero on \(F\). If \(F\ne\varnothing\), compactness gives an integer \(k>0\) with \(|kq|>2\) on \(F\). If \(F=\varnothing\), take \(k=1\), and \(J(a)=+\infty\).
-
-Replace \(v,w\) in \(kq\) by nearby rational numbers, leaving the factor \(x-u\) fixed. The resulting rational cubics converge uniformly to \(kq\) on \(I\) and vanish at \(u\). Take one, \(g\), close enough that \(|g|>\sqrt{2}\) on \(F\) and \(|g(v)|,|g(w)|<\sqrt{2\eta}\). The first inequality gives \(J(a)\ge1\). Each other report is wrong at one of \(v,w\), where the Gaussian divergence is at most \(\eta\). Thus even keeping \emph{every other real report} cannot compensate for omitting \(a\).
+where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge root sets are finite and exclude \(u\), so a finite constant \(C\) bounds the parenthesis for every choice of cheapest roots. At any strictly wrong state the divergence is at most \(C^2\eta\). This contradicts \(J(a)\ge1\) for sufficiently small \(\eta\).
 \end{proof}
 
-The witnessing channel can change with the omitted midpoint and with \(\eta\). In particular this is a smallest list for a guarantee across channels. For a specified channel, some entries may be unnecessary. The degree bound concerns the mean function; its coefficients have no prescribed magnitude or precision bound.
+The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. Section~3 already gives a strict loss with a linear mean.
 
-\paragraph{How often can this happen?}
-The list is empty unless two extremal values differ by exactly \(2\eps\). In the running example, only \(b\pm1\) are irrational extremal values. At a rational tolerance, a midpoint can be irrational only if both extremal values are irrational. Thus one is the only positive rational tolerance that loses value with the original sensor. Exact closed tolerances matter here: if an application allows even \(\rho>0\) additional error, any rational report within \(\rho\) of an original report covers every state that report covered.
+\section{A sharp reporting consequence}
+How does losing all the information for a report affect what can be said after sampling? Keep the target in Figure~\ref{fig:band} and take \(g(x)=x(1-4x^6)\). After \(n\) independent draws a rule may issue a number or abstain. At every state require the \emph{unconditional} probability of issuing a wrong number to be at most \(\delta\), with \(0<\delta\le1/2\). Measure its probability of issuing a number at the prespecified reference \(u=0\).
 
-\paragraph{Several channels.}
-For continuous Gaussian mean functions \(g_j\) with variance \(s_j>0\), cost \(c_j>0\), and budget fractions \(\lambda_j\ge0\) summing to one, take
-\[
- p_\lambda(x)=\sum_j\lambda_j\frac{(g_j(x)-g_j(u))^2}{2c_js_j}.
-\]
-The same midpoints work for every \(\lambda\). Taking a supremum over allocations on both sides preserves the equality. In particular, a nested rational mesh with dense union recovers the static value in the limit once the indicated midpoints are included exactly. The proof supplies no mesh-size rate and uses no sequential stopping assumption.
+The states \(-r,0,r\) now have identical laws. Any report below \(b\) is wrong at \(r\), so such reports have total probability at most \(\delta\) at zero as well. Reports above \(b\) likewise have probability at most \(\delta\) by considering \(-r\). If \(b\) is omitted, the reporting probability is at most \(2\delta\) for every \(n\). This bound is attained using only rational reports. Randomly issue \(0\) and \(1\) with probability \(\delta\) each, and otherwise abstain. Their correctness bands cover the whole target range \([-1,b+1]\subset[-1,2]\), so at most one of the two reports is wrong at any state.
 
-\section{What can a statistician report?}
-Consider a known unit-variance channel. After \(n\) independent draws, a rule may issue a number or abstain. Require that at every latent state the probability of issuing a wrong number is at most \(\delta\). Measure the probability of issuing a number at the prespecified reference \(u\). A rule may use \(u\) as a design point; validity is required even when the true state is elsewhere.
+If \(b\) is allowed, let \(\gamma=J(b)>0\): the wrong-state closure \([s,1]\) misses every zero of \(g\). Issue \(b\) when \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Each wrong mean is at least \(\sqrt{2\gamma}\) from zero. Gaussian tails bound the probability of a wrong report by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). Thus at 5\% error the best rational reporting probability is \emph{exactly} 10\% at every sample size. Allowing \(b\) yields at least 95\% for \(n\ge(4/\gamma)\log 40\), and the attainable probability tends to one. These are local reporting probabilities under a uniform error requirement.
 
-Let \(a\) have \(J(a)\ge\gamma>0\) and both edge costs at most \(\eta\). If \(a\) is forbidden, every such rule satisfies
-\[
-  \Pr_u(\text{issue a number})\le 2\delta+\sqrt{2n\eta}.
-\]
-Indeed, a number below \(a\) is wrong at an upper-edge state of cost at most \(\eta\), so that event has probability at most \(\delta\) there. The \(n\)-draw divergence from the reference is at most \(n\eta\); Pinsker's inequality adds at most \(\sqrt{n\eta/2}\) when transferring the event to \(u\). Transfer the event of a number above \(a\) from the lower-edge state and add. This is the fixed-sample change-of-measure argument used in exploration lower bounds (Kaufmann et al., 2016, Remark~2).
-
-If \(a\) is allowed, issue it when \(|\bar Y-g(u)|\le\sqrt{\gamma/2}\), and otherwise abstain. Every wrong state's mean is at least \(\sqrt{2\gamma}\) from \(g(u)\). A one-sided Gaussian tail bounds the false-report probability by \(e^{-n\gamma/4}\); at \(u\) a two-sided tail bounds abstention by \(2e^{-n\gamma/4}\). In Section~2, \(a=b\) has \(\eta=0\). At five percent error, every rule omitting \(b\) reports with probability at most ten percent for \emph{every} sample size. Allowing \(b\) yields at least ninety-five percent once \(n\ge(4/J(b))\log 40\). These probabilities concern power at \(u\); the rule can abstain elsewhere.
-
-\section{Relation to answer discretization}
-In Poiani et al.\ (2026, Appendix~F.1.1), a finite net misses the most efficient report for a Gaussian mean. Refinement recovers its static value in the interior, as in Section~1. Appendix~F.1.2 gives the more serious warning: a net can violate the requirement that every observation model retain a locally identifiable answer. Their correctness sets are indexed by observation laws; our correctness sets are indexed by latent states that may share a law. Our fixed-channel test measures the loss in the full information supremum. The quantifier in Theorem~\ref{thm:converse} is different again: fix the target and output format, then allow the sensor to vary.
-
-Optimal recovery already relates estimation difficulty to pairs of states that are hard to distinguish (Donoho, 1994), and the center of a scalar range is the elementary Chebyshev-center construction (Paruchuri and Chatterjee, 2023). Here the two states occur on opposite tolerance edges of a specific missing output. For a given channel their cheapest representatives determine the best score left by rounding. For an unspecified channel, the cubic in Theorem~\ref{thm:converse} makes both contacts cheap while keeping every strictly wrong state separated. This is the representation claim; it does not require a new testing inequality.
+\paragraph{Where the distinction matters.}
+Classical optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). Here their scalar target range already determines the ordinary Chebyshev center (Paruchuri and Chatterjee, 2023). The extra possibility for a dense output format is that at a given cost the range has width \emph{exactly} \(2\eps\) and its unique center is missing. Theorem~\ref{thm:fixed} prices that event using the sensor. Only finitely many tolerances can cause a loss for a fixed polynomial target, since each is half a difference of extremal values. For the example, one is the only such positive rational tolerance. If the tolerance can be enlarged by any \(\rho>0\), a rational report within \(\rho\) of an exact center retains all the states it covered. The cost here comes from imposing the original closed tolerance exactly.
 
 \section*{AI Use Statement}
-OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, develop and check the cubic converse, fixed-channel test and reporting bounds, write the proofs, locate related work, and prepare the figure. The derivative and contact identities were checked symbolically with SymPy.
+OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. A fresh model reviewer read an earlier draft and suggested the degree lower bound and the sharp reporting probability.
 
 \section*{References}
 David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
@@ -169,6 +149,4 @@ David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estim
 Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
 \par\medskip\noindent
 Pradyumna Paruchuri and Debasish Chatterjee. \href{https://doi.org/10.1016/j.sysconle.2023.105648}{Attaining the Chebyshev bound for optimal learning: A numerical algorithm}. \emph{Systems \& Control Letters}, 181, 105648, 2023.
-\par\medskip\noindent
-Emilie Kaufmann, Olivier Capp\'e, and Aur\'elien Garivier. \href{https://jmlr.org/papers/v17/kaufman16a.html}{On the complexity of best-arm identification in multi-armed bandit models}. \emph{JMLR}, 17(1), 1--42, 2016.
 \end{document}
