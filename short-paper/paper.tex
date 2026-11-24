@@ -1,0 +1,109 @@
+\documentclass[twoside,letterpaper]{article}
+\usepackage[preprint]{aistats2027}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\definecolor{curve}{RGB}{28,77,110}
+\definecolor{contact}{RGB}{155,59,25}
+\begin{document}
+\runningtitle{One Bad Tolerance for Rational Answers}
+\twocolumn[
+\aistatstitle{One Bad Tolerance for Rational Answers}
+\aistatsauthor{Ruize Sun}
+\aistatsaddress{}]
+\begin{abstract}
+In a one-channel Gaussian experiment with integer polynomial data, every rational answer can have zero information value while one irrational answer has positive value. In our example this happens at tolerance one. At every other positive rational tolerance, rational answers recover the full supremum. The proof gives a test for any scalar polynomial target: list its local maximum and minimum values that differ by exactly twice the tolerance. Adding their midpoints to any dense answer set preserves the optimal static information value for every observation allocation.
+\end{abstract}
+
+\section{Which answers can be rounded?}
+A correct report can be hard to defend: another state may produce the same observations and require a different report. Poiani, Bernasconi, and Celli (2026, Appendix~F.1) explain how discretization can discard every locally identifiable answer. When does a dense set of reports recover the best information value? For a scalar polynomial target, the values at its peaks and troughs give a test that works across observation channels.
+
+A state \(x\in I=[-1,1]\) has target \(f(x)\). At a fixed reference state \(u\), the correct answers are \(A=[f(u)-\eps,f(u)+\eps]\). Write \(p(x)\) for the information distinguishing \(u\) from \(x\). For a single Gaussian channel of mean \(g(x)\), unit variance and unit cost, \(p(x)=(g(x)-g(u))^2/2\). Define
+\[
+ J(a)=\inf_{x\in I:\,|f(x)-a|>\eps}p(x),\qquad
+ V(D)=\sup_{a\in D}J(a)
+\]
+for \(D\subseteq A\), with \(\inf\varnothing=+\infty\). Equality at distance \(\eps\) counts as correct. We compare \(V(A)\) with \(V(A\cap\Q)\) for the same observations.
+
+\section{One bad tolerance}
+Take \(u=0\) and the following pair of polynomials:
+\begin{align*}
+ g(x)&=x(1-4x^6),\\
+ f(x)&=x^2(1-x^6)+x^3(3-4x^6).
+\end{align*}
+The target derivative factors as \(f'(x)=(2+9x)g(x)\). Put \(r=2^{-1/3}\) and \(b=3r^2/4\). Then \(0<b<1\) and \(b\) is irrational. The three states \(-r,0,r\) have the same observation law, yet their targets are \(b-1,0,b+1\), respectively.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=2.55cm,y=1.05cm,font=\small]
+\def\bb{0.47247039}
+\fill[curve!8] (-1,{\bb-1}) rectangle (1,{\bb+1});
+\draw[gray,dashed] (-1,{\bb-1}) -- (1,{\bb-1});
+\draw[gray,dashed] (-1,{\bb+1}) -- (1,{\bb+1});
+\draw[gray!60,->] (-1.05,0) -- (1.07,0) node[right] {\(x\)};
+\draw[curve,very thick,samples=150,domain=-1:1,smooth,variable=\x]
+plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
+\fill[contact] (-.7937,{\bb-1}) circle (1.8pt) node[below] {\(-r\)};
+\fill[contact] (0,0) circle (1.8pt) node[below] {\(0\)};
+\fill[contact] (.7937,{\bb+1}) circle (1.8pt) node[above] {\(r\)};
+\node[left] at (-1,{\bb+1}) {\(b+1\)};
+\node[left] at (-1,{\bb-1}) {\(b-1\)};
+\node[above] at (-.42,.71) {\(f(x)\)};
+\end{tikzpicture}
+\caption{Answer \(b\) covers all three zero-information states. Its tolerance band touches the target from above at \(r\) and from below at \(-r\). Shifting the band either way uncovers one of them.}
+\label{fig:band}
+\end{figure}
+
+At tolerance one the two outer states have acceptable answer intervals \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). Every \(a<b\) is wrong at \(r\), and every \(a>b\) is wrong at \(-r\). Hence \(J(a)=0\) in both cases.
+
+Why does \(b\) actually have positive value? Sharing an answer at the three zeros alone would allow wrong states to approach a zero. Here \(f\) has a strict local minimum at \(-r\) and a strict local maximum at \(r\), by the sign of \(f'\). Near each contact, the target stays in the band of Figure~\ref{fig:band}. At zero it lies strictly inside. The closure of the wrong states thus misses every zero of \(g\), and it is nonempty since \(f(1)=-1<b-1\). The continuous function \(g^2/2\) has a strictly positive minimum on this compact closure. Consequently,
+\[
+ V(A\cap\Q)=0<J(b)=V(A)<\infty .
+\]
+\clearpage
+
+\balance
+\section{When two extrema pin an answer}
+Let \(f\) be a nonconstant polynomial, and write \(H\) and \(L\) for its sets of local maximum and local minimum \emph{values} on \(I\). Endpoints count according to their one-sided behavior. For a tolerance \(\eps>0\) form
+\[
+ M_\eps=A\cap\big((H-\eps)\cap(L+\eps)\big).
+\]
+Each member is the midpoint of a maximum value and a minimum value exactly \(2\eps\) apart. The extrema may occur in either spatial order.
+
+\begin{theorem}
+If \(D\) is dense in \(A\), then \(V(D\cup M_\eps)=V(A)\) for every continuous \(p\ge0\) with \(p(u)=0\).
+\end{theorem}
+
+\begin{proof}
+Take \(a\in A\) with \(J(a)>0\), and any finite \(0<t<J(a)\). On the compact set \(K=\{x:p(x)\le t\}\), put \(h=\max_K f\) and \(\ell=\min_K f\). The answers correct everywhere on \(K\) form the interval
+\[
+ B=[h-\eps,\ell+\eps].
+\]
+It contains \(a\), and \(B\subseteq A\) because \(u\in K\). Every \(b'\in B\) has \(J(b')\ge t\). If \(B\) has positive length, it contains a member of \(D\).
+
+Otherwise \(h=a+\eps\) and \(\ell=a-\eps\). Choose finite \(s\) with \(t<s<J(a)\). The relatively open set \(\{p<s\}\) contains \(K\), and \(a\) is correct throughout it. A point attaining \(h\) on \(K\) therefore has a neighborhood on which \(f\le h\); a point attaining \(\ell\) has one on which \(f\ge\ell\). Thus \(h\in H\), \(\ell\in L\), and \(a\in M_\eps\). In either case the enlarged set achieves at least \(t\). Taking all finite thresholds gives the claim, including \(J(a)=+\infty\); zero values require no approximation.
+\end{proof}
+
+For a degree-\(d\) polynomial, all candidate values come from the endpoints and at most \(d-1\) interior stationary points. Thus only finitely many tolerances, among the positive half-differences \((h-\ell)/2\), can cause any loss. For rational input the corresponding midpoints are algebraic and can be represented exactly. For a constant target, all admissible answers have infinite value.
+
+\paragraph{Back to the example.}
+The only interior stationary points are \(0,-2/9,-r,r\). The endpoints and the first two stationary points have rational target values. The remaining two values are \(b-1\) and \(b+1\). For rational \(\eps\), two rational values have a rational midpoint, while a rational and an irrational value cannot differ by \(2\eps\). The only pair left has difference two. Thus \(V(A\cap\Q)=V(A)\) at \emph{every} positive rational tolerance other than one. At one, adding \(b\) alone restores the full value.
+
+\paragraph{Several channels.}
+For Gaussian channels \(g_j\) with variance \(s_j>0\), cost \(c_j>0\), and budget fractions \(\lambda_j\ge0\) summing to one, take
+\[
+ p_\lambda(x)=\sum_j\lambda_j\frac{(g_j(x)-g_j(u))^2}{2c_js_j}.
+\]
+The same midpoints work for every \(\lambda\). Taking a supremum over allocations on both sides preserves the equality. In particular, a nested rational mesh with dense union recovers the static value in the limit once the indicated midpoints are included exactly. The proof supplies no mesh-size rate and uses no sequential stopping assumption.
+
+\section*{AI Use Statement}
+OpenAI Codex helped derive the polynomial example and midpoint criterion from earlier proof notes, write the proofs and text, locate the cited source, and draw the figure. The derivative and contact identities were checked symbolically with SymPy.
+
+\section*{References}
+Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
+\end{document}
