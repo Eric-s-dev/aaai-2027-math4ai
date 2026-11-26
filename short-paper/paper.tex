@@ -12,6 +12,9 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newif\ifsequential
+\ifdefined\WithoutSequential\sequentialfalse\else\sequentialtrue\fi
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\eps}{\varepsilon}
@@ -141,8 +144,31 @@ For tenths, \(d=0.5-b\simeq0.02753\). Suppose the target changes by at most \(0.
 \]
 since \(r<0.794\) and \(s>0.984\). This is a loss relative to the best real report for the \emph{same perturbed problem}. Losing value over all rationals requires exact contact. On a fixed grid, the distance to the nearest grid point gives both contacts room to move.
 
-\section{When Does the Symbol Let a Rule Report?}
-Suppose the reporting rule can abstain. Give it \(n\) independent samples and allow independent randomization. We ask how often it can issue a report at zero, subject to a bound on wrong reports at \emph{every} state.
+\section{What Does the Format Cost After Sampling?}
+\ifsequential
+Give a rule independent observations \(Y_i\sim N(g(x),1)\). At a stopping time \(\tau_\delta\) it issues one report. It may keep sampling forever. At every state we require the probability of ever issuing a wrong report to be at most \(\delta\). We measure expected sample size at the reference \(u\), counting nontermination as infinite time.
+
+\begin{proposition}[Cost of an omitted report]\label{prop:cost}
+Suppose \(R(a)<J(a)\). Write \(L_\delta=\log(1/\delta)\). If \(R(a)>0\), every family of rules omitting \(a\) satisfies
+\[
+ \liminf_{\delta\downarrow0}\frac{\mathbb E_u\tau_\delta}{L_\delta}
+ \ge \frac1{R(a)} .
+\]
+If \(R(a)=0\), its probability of ever reporting at \(u\) is at most \(2\delta\). With \(a\) available, a rule satisfying the same error constraint achieves
+\[
+ \limsup_{\delta\downarrow0}\frac{\mathbb E_u\tau_\delta}{L_\delta}
+ \le \frac1{J(a)} .
+\]
+\end{proposition}
+
+\paragraph{Two distinguishable contacts.}
+In the direct example, omitting \(b\) costs at least \(2/r^2\) samples per unit of \(\log(1/\delta)\); keeping it costs at most \(2/s^2\). The ratio is \(s^2/r^2>1.53\). Thus even a format allowing every real number except \(b\) needs asymptotically at least \(53\%\) more samples at zero than an attainable rule with \(b\). Appendix D proves the bounds by splitting reports at the midpoint and certifying a report with a Gaussian confidence interval. In this direct example certification can also ensure almost sure termination at every state.
+
+\paragraph{Two indistinguishable contacts.}
+What becomes of the sample penalty when both contacts share the reference law? Now fix a sample size and allow abstention. Reporting at the reference has an absolute ceiling.
+\else
+Give the rule \(n\) independent observations and allow it to abstain. How often can it report at zero if its probability of issuing a wrong report is bounded at every state?
+\fi
 Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and the reference now have identical laws. Write \(\delta\le 1/2\) for that unconditional error bound. Reports below \(b\) are wrong at \(r\); reports above it are wrong at \(-r\). Each event has probability at most \(\delta\) at zero. Omitting \(b\) thus bounds the reporting probability at the reference by \(2\delta\) for every sample size. To attain the cap, issue \(0\) and \(1\) with probability \(\delta\) each, otherwise abstain. Their bands \([-1,1]\) and \([0,2]\) together cover the target range, so at most one choice is wrong at any state.
 
 With \texttt{B} available, take two observations. Issue \texttt{B} when \(|\sqrt{2}\,\bar Y|\le2\), and otherwise abstain. At zero, \(\sqrt{2}\,\bar Y\) is standard normal, so the reporting probability is \(2\Phi(2)-1>0.95\). A wrong state for \texttt{B} has \(x>s>0.984\). There \(|g(x)|=x(4x^6-1)\) increases with \(x\), so the standardized mean has magnitude greater than \(3.66\). Entering the reporting interval from either side requires a normal fluctuation of at least \(1.66\) toward zero. The probability of a wrong report is thus at most \(\Phi(-1.66)<0.05\) at every state. Here \(\Phi\) is the standard normal distribution function.
@@ -189,4 +215,40 @@ For a paired maximum \(h\) and minimum \(\ell\), the prescribed gap must equal \
 \]
 Both terms being averaged lie in \([-1,1]\): the original band covers this interval of states, and \(O=3y-4y^3\) with \(y=x^3\in[-1,1]\). Hence \(ab\) still scores at least \(s^2/2\). This family preserves the edge separation by construction. Under unrestricted rescaling \(\lambda f\), only finitely many positive scales can keep any extremal gap equal to two.
 
+
+\ifsequential
+\section{Appendix D. From Information to Sample Size}
+\paragraph{Lower bound.}
+We use the fixed-confidence change-of-measure argument underlying \citet{gk} and \citet{dk}. It suffices to compare two output events, whatever the cardinality of the format. Fix \(0<\eta<1/2\) and abbreviate \(L=\log(1/\delta)\). For \(R=R(a)>0\), use a common horizon \(N=\lfloor(1-2\eta)L/R\rfloor\). For reports below \(a\) choose a cheapest upper-edge state \(v\), where every such report is wrong; for reports above \(a\) choose a cheapest lower-edge state. Write \(E\) for either event of stopping on the indicated side and \(v\) for its witness. Then \(\mathbb P_v(E)\le\delta\) and \(c=p(v)\le R\).
+
+Under \(u\), let \(S_n=\sum_{i\le n}(Y_i-g(u))\) and \(d=g(v)-g(u)\). The log likelihood ratio for \(v\) against \(u\) at time \(n\) is \(Z_n=dS_n-nc\). On \(E\cap\{\tau_\delta\le N\}\), summing the finite-time likelihood identities over stopping times gives
+\[
+ \mathbb P_u(E,\ \tau_\delta\le N,\ Z_{\tau_\delta}\ge-(1-\eta)L)
+ \le e^{(1-\eta)L}\mathbb P_v(E)\le\delta^\eta .
+\]
+If \(Z_n<-(1-\eta)L\) before or at \(N\), then \(dS_n<-\eta L\). For \(c>0\), the exponential martingale maximal bound gives
+\[
+ \mathbb P_u\!\left(\min_{n\le N}dS_n<-\eta L\right)
+ \le e^{-\eta^2L^2/(4cN)}
+ \le e^{-\eta^2 L/[4(1-2\eta)]}.
+\]
+Indeed, optimize the exponential parameter using \(d^2=2c\). If \(c=0\) the laws coincide and \(\mathbb P_u(E)\le\delta\) directly. The two events exhaust all finite stops when \(a\) is omitted. Thus \(\mathbb P_u(\tau_\delta\le N)=o(1)\) for fixed \(\eta\). Use \(\mathbb E_u\tau_\delta\ge N\mathbb P_u(\tau_\delta>N)\), take \(\delta\downarrow0\), then \(\eta\downarrow0\). If \(R=0\), both witnesses have cost zero, so summing their two error bounds gives \(2\delta\).
+
+\paragraph{Attainability.}
+For any fixed output \(a\), set
+\[
+ c_n=\sqrt{2\log(2n(n+1)/\delta)/n},\quad
+ C_n=\{x\in I:|g(x)-\bar Y_n|\le c_n\}.
+\]
+Stop and issue \(a\) as soon as it is correct throughout \(C_n\). At any true state the chance of exclusion at time \(n\) is at most \(\delta/[n(n+1)]\), so the chance of ever issuing a wrong report is at most \(\delta\). An everywhere-correct report can be issued immediately, giving coefficient zero if \(J(a)=\infty\).
+
+Otherwise write \(h=\sqrt{2J(a)}>0\). Each strictly wrong mean is at least \(h\) from \(g(u)\). Fix \(0<t<h/2\) and take \(n_0=\lceil2L/(h-2t)^2\rceil\). For all sufficiently small \(\delta\), \(c_n\le h-t\) for every \(n\ge n_0\): \(c_{n_0}\to h-2t\), and \(c_n\) is eventually decreasing uniformly for \(\delta\le1/2\). If \(|\bar Y_n-g(u)|<t\) at such an \(n\), then \(C_n\) contains no wrong state. Hence
+\[
+ \mathbb E_u\tau_\delta\le n_0+\sum_{n\ge n_0}2e^{-nt^2/2}.
+\]
+Divide by \(L\), take \(\delta\downarrow0\) and then \(t\downarrow0\) to obtain \(2/h^2=1/J(a)\).
+
+\paragraph{Termination in the direct example.}
+To stop beyond the reference as well, enumerate the rational reports on the real line. At time \(n\), test \(b\) and the first \(n\) rationals, issuing the first report correct on all of \(C_n\). The same simultaneous coverage controls errors for every choice, and testing \(b\) preserves the upper bound at zero. When \(g(x)=x\), the sample mean converges to the true \(x\) almost surely and \(c_n\to0\). Some rational lies strictly within tolerance of \(f(x)\); by continuity it is correct on a neighborhood of \(x\). Eventually this rational is tested and all of \(C_n\) lies in that neighborhood. This argument requires no termination assumption for other sensors.
+\fi
 \end{document}
