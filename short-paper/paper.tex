@@ -96,23 +96,12 @@ Suppose \(V(D)<V(A)\). Choose \(a\) scoring above \(V(D)\) and any finite \(V(D)
 Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapest upper contact, and every report above \(a\) fails at the cheapest lower contact. Hence all other scores are at most \(R(a)\). For any \(0\le t<R(a)\), at least one edge is absent from \(K_t\), and the band centered at \(a\) covers \(K_t\). This makes \(B_t\) an interval of positive length. Some rational report in it scores at least \(t\). Hence \(V(D)=R(a)\), also when \(R(a)=0\) by nonnegativity. Only \(a\) can exceed this value.
 \end{proof}
 
-\paragraph{Why the limits differ.}
-Let \(U(e)\) be the real-report value at tolerance \(e\). For two states write \(\Delta=f(x)-f(y)\) and \(w=\max(p(x),p(y))\). An acceptable center for all of \(K_t\) exists precisely when its target span is at most \(2e\). Hence
-\[
- U(e)=\inf_{\Delta>2e}w,\qquad
- U(e-)=\min_{\Delta\ge2e}w ,
-\]
-where \(U(e-)\) is the left limit and an empty minimum is infinite. Compactness gives the second formula by taking limits of state pairs. The first gives right continuity: each pair with \(\Delta>2e\) still qualifies at some larger tolerance.
+The interval \(B_t\) also gives the connection to optimal recovery. Its feasibility asks whether half the span of \(f(K_t)\) fits within the prescribed radius; optimal recovery relates estimation to hard pairs of states (Donoho, 1994), and restricted-center recovery optimizes a covering radius (Paruchuri and Chatterjee, 2023). Here the radius is fixed while the cost threshold moves. The gap is the length of the cost interval over which just one unavailable center works.
 
-Suppose \(L=U(e-)<U(e)\). A pair of cost \(L\) spans exactly \(2e\). For \(L\le t<U(e)\) this pair spans the full range on \(K_t\), so its midpoint \(b\) alone covers \(K_t\). If \(b\) is irrational, the rational value is \(L\): below \(L\) the feasible interval has positive length and contains a decimal; above \(L\) every other report fails at one contact.
+\paragraph{If the sensor is chosen later.}
+For one known sensor at most one candidate needs a symbol. A format specified before calibration can reserve the whole finite list \(P\). Every entry is necessary for some rational cubic Gaussian mean: for any \(0<\eta<1\) it can give the omitted candidate score at least one and every other report score at most \(\eta\). A quadratic cannot produce this separation for arbitrarily small \(\eta\) when the candidate has a wrong state. The appendix gives the construction and degree bound.
 
-For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels: \(L=R(b)\) and \(U(e)=J(b)\). At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. In Figure~\ref{fig:band}, these levels are the contact cost \(r^2/2\) and the crossing cost \(s^2/2\).
-
-\paragraph{A three-row display.}
-If the display itself can be redesigned, a finite table gives a related question. A monotone rounding rule must fix display values and keep a reading in every row it passes. Measure extra absolute error against nearest rounding on the final display. With old values \(0,20\) and rows \([0,8],[0,16],[17,20]\), the best single addition, \(15\), leaves excess one on both sides. Adding \(16,17\) together gives zero: even the undisplayed end \(8\) can round to \(0\) in a tie. More generally, if each intersecting pair of rows (including self-pairs) shares an old value, an optimal design needs at most two freely chosen locations per old gap; all other additions can sit on row endpoints. The supplement gives the algorithm and proof.
-
-\clearpage
-\section{One target under different sensors}
+\section{One target, two calibration decisions}
 Take \(u=0,\ \eps=1\) and
 \[
  f(x)=x^2(1-x^6)+x^3(3-4x^6).
@@ -130,26 +119,47 @@ At costs below \(r^2/2\) the target span is less than two. At \(r^2/2\) the two 
 \paragraph{Changing the calibration.}
 Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
 
-\newpage
-\paragraph{Which perturbations preserve the loss?}
-Return to direct observations \(g(x)=x\). Write the target as its even and odd parts \(E+O\) and replace it by \(aE+O\), for any rational \(0<a\le1\), at tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
-\[
-     a(f-b)+(1-a)O .
-\]
-Both terms being averaged lie in \([-1,1]\): the original band covers this interval of states, and \(O=3y-4y^3\) with \(y=x^3\in[-1,1]\). Hence \(ab\) still scores at least \(s^2/2\). This family preserves the edge separation by construction. Under unrestricted rescaling \(\lambda f\), only finitely many positive scales can keep any extremal gap equal to two.
 
-\paragraph{How much extra tolerance does a display need?}
+\paragraph{If the receiver accepts only tenths.}
 For a display restricted to tenths, the two edges can move independently. First take the original target and a fixed display \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). For \(\rho<d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(r^2/2\). At \(d\), a nearest value covers the entire old band and scores at least \(s^2/2\).
 For tenths, \(d=0.5-b\simeq0.02753\). Suppose the target changes by at most \(0.005\) uniformly and the tolerance is anywhere in \([1.01,1.02]\). The center \(b\) still covers \([-s,s]\). Each tenth still fails at \(r\) or \(-r\): its error there is at least \(1+d-0.005>1.02\). Even if the sensor also changes, with \(|g(x)-g(0)-x|\le0.01\) throughout, the relative information loss exceeds
 \[
   1-\left(\frac{0.794+0.01}{0.984-0.01}\right)^2 > 31\% ,
 \]
-since \(r<0.794\) and \(s>0.984\). Thus an exact contact is needed for a strict loss over all rationals, while a fixed decimal grid leaves room for both contacts to move.
+since \(r<0.794\) and \(s>0.984\). This is a loss relative to the best real report for the \emph{same perturbed problem}. Losing value over all rationals requires exact contact. On a fixed grid, the distance to the nearest grid point gives both contacts room to move.
 
 \clearpage
-\section{If the sensor is chosen later}
-The fixed-sensor test can discard entries from \(P\). A reporting format chosen before the sensor is known has to keep the entire list. The strength of this statement depends on the allowed degree of the sensor.
+\section{When does the symbol let a rule report?}
+The preceding percentages compare information values. To measure an observable decision, give the rule \(n\) independent samples and two actions: issue a report or abstain. We ask how often it can issue a report at zero, subject to a bound on wrong reports at \emph{every} state.
+Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and the reference now have identical laws. Bound the unconditional probability of issuing a wrong report by \(\delta\le1/2\). Reports below \(b\) are wrong at \(r\); reports above it are wrong at \(-r\). Each event has probability at most \(\delta\) at zero. Omitting \(b\) thus bounds the reporting probability at the reference by \(2\delta\) for every sample size. To attain the cap, issue \(0\) and \(1\) with probability \(\delta\) each, otherwise abstain. Their bands \([-1,1]\) and \([0,2]\) together cover the target range, so at most one choice is wrong at any state.
 
+With \(b\) available, \(\gamma=J(b)>0\) since \([s,1]\) misses the zeros of \(g\). Issue \(b\) if \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Every wrong mean has magnitude at least \(\sqrt{2\gamma}\). Gaussian tails bound wrong reporting by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). At 5\% error, keeping \(b\) raises reporting at zero from a ceiling of \(0.10\) to at least \(0.95\) once \(n\ge(4/\gamma)\log 40\).
+
+In this experiment a finer decimal cannot raise the ceiling, even with unlimited samples: the three states generate the same data. The reserved symbol works because it is the only report correct at all three. In the direct-observation experiment the states are distinguishable; reserving the same symbol there increases the divergence to the nearest wrong rival.
+
+\section*{AI Use Statement}
+OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. Model reviewers suggested the degree lower bound and the sharp reporting probability, and checked the tolerance argument.
+
+\section*{References}
+David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
+\par\medskip\noindent
+Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
+\par\medskip\noindent
+Pradyumna Paruchuri and Debasish Chatterjee. \href{https://doi.org/10.1016/j.sysconle.2023.105648}{Attaining the Chebyshev bound for optimal learning: A numerical algorithm}. \emph{Systems \& Control Letters}, 181, 105648, 2023.
+\appendix
+\section{The two limits}
+Let \(U(e)\) be the real-report value at tolerance \(e\). For two states write \(\Delta=f(x)-f(y)\) and \(w=\max(p(x),p(y))\). An acceptable center for all of \(K_t\) exists precisely when its target span is at most \(2e\). Hence
+\[
+ U(e)=\inf_{\Delta>2e}w,\qquad
+ U(e-)=\min_{\Delta\ge2e}w ,
+\]
+where \(U(e-)\) is the left limit and an empty minimum is infinite. Compactness gives the second formula by taking limits of state pairs. The first gives right continuity: each pair with \(\Delta>2e\) still qualifies at some larger tolerance.
+
+Suppose \(L=U(e-)<U(e)\). A pair of cost \(L\) spans exactly \(2e\). For \(L\le t<U(e)\) this pair spans the full range on \(K_t\), so its midpoint \(b\) alone covers \(K_t\). If \(b\) is irrational, the rational value is \(L\): below \(L\) the feasible interval has positive length and contains a decimal; above \(L\) every other report fails at one contact.
+
+For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels: \(L=R(b)\) and \(U(e)=J(b)\). At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. In Figure~\ref{fig:band}, these levels are the contact cost \(r^2/2\) and the crossing cost \(s^2/2\).
+
+\section{A format for unknown sensors}
 \begin{theorem}[Sharp degree for strong separation]\label{thm:cubic}
 \(P\) is the smallest set of extra reports that preserves the full value for every rational polynomial Gaussian mean. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
 \[
@@ -169,23 +179,13 @@ For the lower bound, suppose a mean of degree at most two gives the displayed se
 where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge root sets are finite and exclude \(u\), so a finite constant \(C\) bounds the parenthesis for every choice of cheapest roots. At any strictly wrong state the divergence is at most \(C^2\eta\). This contradicts \(J(a)\ge1\) for sufficiently small \(\eta\).
 \end{proof}
 
-The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. Section~3 already gives a strict loss with a linear mean.
+The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. The direct-observation example gives a strict loss with a linear mean.
 
-\paragraph{What can one missing answer cost after sampling?}
-Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and the reference now have identical laws. Allow abstention and require the probability of a wrong report at each state to be at most \(\delta\le1/2\). Reports below \(b\) are wrong at \(r\); reports above it are wrong at \(-r\). Each event has probability at most \(\delta\) at zero. Omitting \(b\) thus bounds the reporting probability at the reference by \(2\delta\) for every sample size. To attain the cap, issue \(0\) and \(1\) with probability \(\delta\) each, otherwise abstain. Their bands cover the target range.
+\section{A family with exact contact}
+Return to direct observations \(g(x)=x\). Write the target as its even and odd parts \(E+O\) and replace it by \(aE+O\), for any rational \(0<a\le1\), at tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
+\[
+     a(f-b)+(1-a)O .
+\]
+Both terms being averaged lie in \([-1,1]\): the original band covers this interval of states, and \(O=3y-4y^3\) with \(y=x^3\in[-1,1]\). Hence \(ab\) still scores at least \(s^2/2\). This family preserves the edge separation by construction. Under unrestricted rescaling \(\lambda f\), only finitely many positive scales can keep any extremal gap equal to two.
 
-With \(b\) available, \(\gamma=J(b)>0\) since \([s,1]\) misses the zeros of \(g\). Issue \(b\) if \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Every wrong mean has magnitude at least \(\sqrt{2\gamma}\). Gaussian tails bound wrong reporting by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). At 5\% error, keeping \(b\) raises reporting at zero from a ceiling of \(0.10\) to at least \(0.95\) once \(n\ge(4/\gamma)\log 40\).
-
-\paragraph{Which answers must be kept?}
-Optimal recovery studies pairs of hard-to-distinguish states (Donoho, 1994). For a restricted center, Paruchuri and Chatterjee (2023) minimize the covering radius. On the line the smallest radius covering \(f(K_t)\) is half its span. Our radius is prescribed. Once the span reaches \(2\eps\), how much further can the information cost rise while a single midpoint still covers every state in \(K_t\)? In Figure~\ref{fig:band} it rises from \(r^2/2\) to \(s^2/2\). For a known sensor, Theorem~\ref{thm:fixed} identifies both ends of this interval. Its width is exactly the price of omitting that midpoint.
-
-\section*{AI Use Statement}
-OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. Model reviewers suggested the degree lower bound and the sharp reporting probability, and checked the tolerance argument.
-
-\section*{References}
-David L. Donoho. \href{https://doi.org/10.1214/aos/1176325367}{Statistical estimation and optimal recovery}. \emph{Annals of Statistics}, 22(1), 238--270, 1994.
-\par\medskip\noindent
-Riccardo Poiani, Martino Bernasconi, and Andrea Celli. \href{https://proceedings.mlr.press/v300/poiani26a.html}{Pure exploration with infinite answers}. In \emph{AISTATS}, PMLR 300, pp.\ 2989--2997, 2026. See \href{https://arxiv.org/html/2505.22473v2#A6.SS1}{Appendix F.1 of the full version}.
-\par\medskip\noindent
-Pradyumna Paruchuri and Debasish Chatterjee. \href{https://doi.org/10.1016/j.sysconle.2023.105648}{Attaining the Chebyshev bound for optimal learning: A numerical algorithm}. \emph{Systems \& Control Letters}, 181, 105648, 2023.
 \end{document}
