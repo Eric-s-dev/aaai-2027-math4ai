@@ -26,7 +26,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A decision rule observes a noisy state and must report a number within a prescribed tolerance. When should its output format reserve a symbol for one exact answer? We give a test for a known sensor that identifies the answer and the exact loss from omitting it. In a direct Gaussian experiment, every decimal precision misses the same answer: its information value is about \(0.485\), versus at most \(0.315\) for any rational report. On a tenths display, more than \(31\%\) of the information value is lost even as the target, tolerance and sensor vary. With a different sensor and a uniform \(5\%\) bound on wrong reports, the same symbol raises the attainable probability of reporting at the reference state from \(10\%\) to at least \(95\%\) with just two observations.
+Can a decision rule need an exact answer even when it can report arbitrarily many decimal places? A dense set of centers preserves the infimum of the covering radius. Fix the tolerance instead: in an identifiable Gaussian model one irrational report separates the reference from wrong states by divergence \(0.485\) (rounded), versus at most \(0.315\) for rational reports.
+\ifsequential
+Omitting it requires asymptotically at least \(53\%\) more samples at the reference for the same uniform error guarantee.
+\else
+With a different sensor, omitting it caps reporting at the reference at \(10\%\) under a uniform \(5\%\) error budget; retaining it permits \(95\%\) with two observations.
+\fi
+On a tenths display the information loss exceeds \(31\%\) even under simultaneous perturbations of target, sensor and tolerance. For a known sensor we identify the exact report to retain, if any. For a fixed target, reference and tolerance, a finite list works for all polynomial calibrations. Cubic sensors already make each entry necessary.
 \end{abstract}
 
 \section{What Should the Receiver Be Able to Read?}
@@ -39,7 +45,7 @@ To see what one answer is worth, observe \(Y\sim N(x,1)\) and take zero as the r
  \lim_{m\to\infty}\lim_{\rho\downarrow0}W_m(\rho)&\simeq0.315 &&\text{(tighten first)},\\
  \lim_{\rho\downarrow0}\lim_{m\to\infty}W_m(\rho)&\simeq0.485 &&\text{(refine first)}.
 \end{align*}
-Rounding \(b\) exposes one of the two contacts. Keeping \(b\) forces the nearest rival farther from zero.
+Rounding \(b\) exposes a contact. In the usual covering-radius problem, arbitrarily fine decimals approximate the best radius. Here any positive slack opens the intersection, but at the specified tolerance no decimal enters it. A fixed grid leaves a more robust effect: on a tenths display the information loss still exceeds \(31\%\) when the target, calibration and tolerance all vary.
 
 \citet[full version, Appendix~F.1]{poiani} show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, the full set of rational reports loses value even though direct observations distinguish all states. The answer-wise divergence optimization follows \citet[Theorem~1]{dk} for finite answer sets. Here the restriction can be dense and nonclosed. Even in the full format, the uniform alternative-set approximation of \citet[Assumption~3]{poiani} fails at the contact: a small ball about a nearby rational report can contain \(b\). Ruling out the whole ball then costs at least \(J(b)\), while ruling out its center costs at most \(R(b)<J(b)\).
 
@@ -72,7 +78,7 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \label{fig:band}
 \end{figure}
 
-\section{A Test for a Known Sensor}
+\section{Which Symbols Should a Format Reserve?}
 Assume \(f\) is a nonconstant polynomial with rational coefficients, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
 
 Which reports could play the role of \(b\)? Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
@@ -173,10 +179,10 @@ Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and t
 
 With \texttt{B} available, take two observations. Issue \texttt{B} when \(|\sqrt{2}\,\bar Y|\le2\), and otherwise abstain. At zero, \(\sqrt{2}\,\bar Y\) is standard normal, so the reporting probability is \(2\Phi(2)-1>0.95\). A wrong state for \texttt{B} has \(x>s>0.984\). There \(|g(x)|=x(4x^6-1)\) increases with \(x\), so the standardized mean has magnitude greater than \(3.66\). Entering the reporting interval from either side requires a normal fluctuation of at least \(1.66\) toward zero. The probability of a wrong report is thus at most \(\Phi(-1.66)<0.05\) at every state. Here \(\Phi\) is the standard normal distribution function.
 
-At the same 5\% error budget the best rule without the symbol reports at most one time in ten, however long it observes. With the symbol, two observations suffice to report more than nineteen times in twenty at the reference. The interface can be specified before any samples arrive. Its extra symbol names the one answer the two contact states share.
+The two contacts explain both outcomes. Under direct observation, distinguishing them takes samples. Under this calibration, no sample can distinguish them. Reserving their shared report lets the rule act without deciding which contact generated the data.
 
 \section*{AI Use Statement}
-The author chose the problem, set the scope of the claims, decided which results to keep and how to present them, and takes responsibility for the manuscript. OpenAI Codex was used as a research and writing assistant in working out the examples and proofs, comparing the results with the literature, and drafting and polishing the text and figure. Model-based reviews suggested the degree lower bound and the sharp reporting probability.
+The author chose the problem, set the scope of the claims, decided which results to keep and how to present them, and takes responsibility for the manuscript. OpenAI Codex was used as a research and writing assistant in working out the examples and proofs, comparing the results with the literature, and drafting and polishing the text and figure. Model-based reviews suggested the degree lower bound and the sharp reporting probability, and helped locate the scalar recovery comparison.
 
 \bibliography{references}
 \appendix
@@ -193,9 +199,7 @@ Suppose \(L=U(e-)<U(e)\). A pair of cost \(L\) spans exactly \(2e\). For \(L\le 
 For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels: \(L=R(b)\) and \(U(e)=J(b)\). At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. In Figure~\ref{fig:band}, these levels are the contact cost \(r^2/2\) and the crossing cost \(s^2/2\).
 
 \section{Appendix B. A Format for Unknown Sensors}
-Proof of Theorem~\ref{thm:cubic}.
-
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
 Choose a local maximum \(v\) at the upper edge of \(a\)'s band and a local minimum \(w\) at its lower edge. Near each of \(v,w\) the report is valid. It is also strictly valid at \(u\) since \(a\) is irrational and \(A\) has rational endpoints. The closure \(F\) of the strictly wrong states misses all three points. The cubic \((x-u)(x-v)(x-w)\) can therefore be scaled by a positive integer to have magnitude greater than two on \(F\). If \(F\) is empty this condition is vacuous. Replace \(v,w\) in the factors by nearby rationals. By uniform convergence the resulting rational cubic \(g\) can satisfy both \(|g|>\sqrt{2}\) on \(F\) and \(|g(v)|,|g(w)|<\sqrt{2\eta}\), with \(g(u)=0\). This gives the two asserted bounds, since any other report fails at \(v\) or \(w\). Omitting \(a\) can therefore cost value even if all other real reports are allowed. Keeping \(P\) suffices by Theorem~\ref{thm:fixed}.
 
 For the lower bound, suppose a mean of degree at most two gives the displayed separation. Theorem~\ref{thm:fixed} implies that \(a\) is the unique exceptional report and \(R(a)\le\eta\). Pick a cheapest root on each edge, now denoted \(v,w\). The polynomial \(h=g-g(u)\) vanishes at \(u\) and has magnitude at most \(\sqrt{2\eta}\) at \(v,w\). Interpolation at the three distinct nodes yields
