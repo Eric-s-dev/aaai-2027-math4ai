@@ -1,5 +1,7 @@
 # 已有结果与证据索引 · 2026-11-24
 
+以下为 11 月 24 日研究交接时的历史索引。AAAI 稿的现行主例、固定传感器判据和两次观测结论见[当前论文](short-paper/one-bad-tolerance.pdf)。
+
 研究对象是联合答案与查询分配。原始研究快照 [f7e5d68](https://github.com/sunruize93-cmyk/joint-answer-allocation-theory/tree/f7e5d6852ec964b1201206145a25366568bb0e12)。P2 支付稿是独立项目。
 
 | 结果 | 已建立的范围 | workshop 用途 |
