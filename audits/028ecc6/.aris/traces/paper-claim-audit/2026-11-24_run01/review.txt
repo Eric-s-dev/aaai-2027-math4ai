@@ -1,1 +1,0 @@
-Fresh reviewer found the arithmetic and midpoint proof correct. The original title allows an all-real interpretation falsified at 1+b/2. Add D subset A, continuous channel means, and clarify latent-state versus law-indexed correctness.
