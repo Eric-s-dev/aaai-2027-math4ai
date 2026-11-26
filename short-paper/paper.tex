@@ -35,6 +35,27 @@ With a different sensor, omitting it caps reporting at the reference at \(10\%\)
 On a tenths display the information loss exceeds \(31\%\) even under simultaneous perturbations of target, sensor and tolerance. For a known sensor we identify the exact report to retain, if any. For a fixed target, reference and tolerance, a finite list works for all polynomial calibrations. Cubic sensors already make each entry necessary.
 \end{abstract}
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=2.72cm,y=1.54cm,font=\small]
+\def\bb{0.47247039}
+\fill[curve!8] (-1,{\bb-1}) rectangle (1,{\bb+1});
+\draw[gray,dashed] (-1,{\bb-1}) -- (1,{\bb-1});
+\draw[gray,dashed] (-1,{\bb+1}) -- (1,{\bb+1});
+\draw[gray!65,->] (-1.05,0) -- (1.1,0) node[right] {\(x\)};
+\draw[curve,very thick,samples=160,domain=-1:1,smooth,variable=\x]
+plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
+\fill[contact] (-.7937,{\bb-1}) circle (1.8pt) node[below] {\(-r\)};
+\fill[contact] (.7937,{\bb+1}) circle (1.8pt) node[above] {\(r\)};
+\fill[curve] (.98455,{\bb-1}) circle (1.8pt) node[right] {\(s\)};
+\node[left] at (-1,{\bb+1}) {\(b+1\)};
+\node[left] at (-1,{\bb-1}) {\(b-1\)};
+\node[above] at (-.33,.45) {\(f(x)\)};
+\end{tikzpicture}
+\caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Lowering the band excludes \(r\); raising it excludes \(-r\). The two distances from zero, \(r\) and \(s\), give the two information values \(r^2/2\) and \(s^2/2\).}
+\label{fig:band}
+\end{figure}
+
 \section{What Should the Receiver Be Able to Read?}
 Suppose two possible states require reports within one unit of \(b-1\) and \(b+1\), respectively, where \(b\) is irrational. Their acceptance intervals are \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). No number of decimal places suffices. Yet with any extra tolerance \(\rho>0\), a sufficiently fine decimal fits in \([b-\rho,b+\rho]\).
 
@@ -57,26 +78,7 @@ At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct w
 \]
 A higher score means that every strictly wrong rival is better separated from the reference. The observation laws are fixed. A different report can have different rivals. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[x=2.72cm,y=1.54cm,font=\small]
-\def\bb{0.47247039}
-\fill[curve!8] (-1,{\bb-1}) rectangle (1,{\bb+1});
-\draw[gray,dashed] (-1,{\bb-1}) -- (1,{\bb-1});
-\draw[gray,dashed] (-1,{\bb+1}) -- (1,{\bb+1});
-\draw[gray!65,->] (-1.05,0) -- (1.1,0) node[right] {\(x\)};
-\draw[curve,very thick,samples=160,domain=-1:1,smooth,variable=\x]
-plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
-\fill[contact] (-.7937,{\bb-1}) circle (1.8pt) node[below] {\(-r\)};
-\fill[contact] (.7937,{\bb+1}) circle (1.8pt) node[above] {\(r\)};
-\fill[curve] (.98455,{\bb-1}) circle (1.8pt) node[right] {\(s\)};
-\node[left] at (-1,{\bb+1}) {\(b+1\)};
-\node[left] at (-1,{\bb-1}) {\(b-1\)};
-\node[above] at (-.33,.45) {\(f(x)\)};
-\end{tikzpicture}
-\caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Lowering the band excludes \(r\); raising it excludes \(-r\). The two distances from zero, \(r\) and \(s\), give the two information values \(r^2/2\) and \(s^2/2\).}
-\label{fig:band}
-\end{figure}
+
 
 \section{Which Symbols Should a Format Reserve?}
 Assume \(f\) is a nonconstant polynomial with rational coefficients, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
@@ -233,16 +235,17 @@ Under \(u\), let \(S_n=\sum_{i\le n}(Y_i-g(u))\) and \(d=g(v)-g(u)\). The log li
 If \(Z_n<-(1-\eta)L\) before or at \(N\), then \(dS_n<-\eta L\). For \(c>0\), the exponential martingale maximal bound gives
 \[
  \mathbb P_u\!\left(\min_{n\le N}dS_n<-\eta L\right)
- \le e^{-\eta^2L^2/(4cN)}
- \le e^{-\eta^2 L/[4(1-2\eta)]}.
+ \le e^{-\eta^2L^2/(4cN)}.
 \]
-Indeed, optimize the exponential parameter using \(d^2=2c\). If \(c=0\) the laws coincide and \(\mathbb P_u(E)\le\delta\) directly. The two events exhaust all finite stops when \(a\) is omitted. Thus \(\mathbb P_u(\tau_\delta\le N)=o(1)\) for fixed \(\eta\). Use \(\mathbb E_u\tau_\delta\ge N\mathbb P_u(\tau_\delta>N)\), take \(\delta\downarrow0\), then \(\eta\downarrow0\). If \(R=0\), both witnesses have cost zero, so summing their two error bounds gives \(2\delta\).
+Here \(d^2=2c\), and \(cN\le(1-2\eta)L\), so the bound vanishes as \(\delta\downarrow0\). If \(c=0\) the laws coincide and \(\mathbb P_u(E)\le\delta\) directly. The two events exhaust all finite stops when \(a\) is omitted. Thus \(\mathbb P_u(\tau_\delta\le N)=o(1)\) for fixed \(\eta\). Use \(\mathbb E_u\tau_\delta\ge N\mathbb P_u(\tau_\delta>N)\), take \(\delta\downarrow0\), then \(\eta\downarrow0\). If \(R=0\), both witnesses have cost zero, so summing their two error bounds gives \(2\delta\).
 
 \paragraph{Attainability.}
-For any fixed output \(a\), set
+For a fixed output \(a\), use the confidence radius and compatible states
 \[
- c_n=\sqrt{2\log(2n(n+1)/\delta)/n},\quad
- C_n=\{x\in I:|g(x)-\bar Y_n|\le c_n\}.
+ \begin{aligned}
+ c_n&=\sqrt{2\log(2n(n+1)/\delta)/n},\\
+ C_n&=\{x\in I:|g(x)-\bar Y_n|\le c_n\}.
+ \end{aligned}
 \]
 Stop and issue \(a\) as soon as it is correct throughout \(C_n\). At any true state the chance of exclusion at time \(n\) is at most \(\delta/[n(n+1)]\), so the chance of ever issuing a wrong report is at most \(\delta\). An everywhere-correct report can be issued immediately, giving coefficient zero if \(J(a)=\infty\).
 
