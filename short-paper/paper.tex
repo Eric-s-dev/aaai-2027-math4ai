@@ -38,7 +38,7 @@ To see what one answer is worth, observe \(Y\sim N(x,1)\) and take zero as the r
 \end{align*}
 Rounding \(b\) exposes one of the two contacts. Keeping \(b\) forces the nearest rival farther from zero.
 
-\citet[full version, Appendix~F.1]{poiani} show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, the full set of rational reports loses value even though direct observations distinguish all states. The answer-wise divergence optimization follows \citet[Theorem~1]{dk} for finite answer sets. The restricted formats considered here can be dense and nonclosed.
+\citet[full version, Appendix~F.1]{poiani} show that a finite net can miss the best answer and warn that a grid can discard every locally identifiable answer. In their Gaussian example, finer nets recover the interior value. In ours, the full set of rational reports loses value even though direct observations distinguish all states. The answer-wise divergence optimization follows \citet[Theorem~1]{dk} for finite answer sets. Here the restriction can be dense and nonclosed. Even in the full format, the uniform alternative-set approximation of \citet[Assumption~3]{poiani} fails at the contact: a small ball about a nearby rational report can contain \(b\). Ruling out the whole ball then costs at least \(J(b)\), while ruling out its center costs at most \(R(b)<J(b)\).
 
 \paragraph{What is the information value?}
 At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct when \(|f(x)-a|\le\eps\). Fix a reference state \(u\). Its acceptable reports form \(A=[f(u)-\eps,f(u)+\eps]\). A rival is any state at which \(a\) is strictly wrong. Its per-observation Kullback--Leibler divergence from the reference is \(p(x)=(g(x)-g(u))^2/2\). For available reports \(S\subseteq A\), define
@@ -104,7 +104,16 @@ Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapes
 For a fixed set of states, the least covering radius is half the target span, attained at its midpoint \citep[Eq.~(2.11)]{devore}. The radius as a function of the center is 1-Lipschitz, so restricting the center to a dense set preserves its infimum \citep[see also][]{donoho,paruchuri}. Fix the radius instead. A strict loss occurs exactly when \(\omega_u\) has a positive-length plateau at height \(2\eps\) with an irrational midpoint. On its interior \(R(a)<t<J(a)\), the nested intervals all equal \(\{a\}\). The plateau endpoints give the two information values even if the right endpoint is infinite.
 
 \paragraph{If the sensor is chosen later.}
-Before calibration, reserve the list \(P\). Every entry is necessary for some cubic Gaussian mean with rational coefficients: it can give that entry score at least one and every other report score at most any prescribed \(\eta>0\). Quadratics cannot achieve arbitrarily small \(\eta\) when the entry has a wrong state (Appendix B).
+A designer who must choose the output format before learning the calibration has a different quantifier: the format must work for every sensor.
+\begin{theorem}[Sharp degree for strong separation]\label{thm:cubic}
+\(P\) is the smallest set to adjoin to the rationals that preserves the full value for every Gaussian mean polynomial with rational coefficients. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
+\[
+       J(a)\ge1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
+\]
+If \(a\) has a strictly wrong state, no sequence of means of degree at most two can achieve these bounds as \(\eta\downarrow0\).
+\end{theorem}
+
+The cubic places three near-zeros at the reference and the two contacts. A quadratic is controlled everywhere by its values at those three points (Appendix B). The degree threshold concerns arbitrarily strong separation. As the next example shows, a linear sensor already suffices for strict loss.
 
 \section{One Target, Two Calibration Decisions}
 Take \(u=0,\ \eps=1\) and
@@ -141,7 +150,7 @@ With \texttt{B} available, take two observations. Issue \texttt{B} when \(|\sqrt
 At the same 5\% error budget the best rule without the symbol reports at most one time in ten, however long it observes. With the symbol, two observations suffice to report more than nineteen times in twenty at the reference. The interface can be specified before any samples arrive. Its extra symbol names the one answer the two contact states share.
 
 \section*{AI Use Statement}
-The author chose the problem, set the scope of the claims, decided which results to keep and how to present them, and is responsible for all content. OpenAI Codex was used as a research and writing assistant in working out the examples and proofs, comparing the results with the literature, and drafting and polishing the text and figure. Model-based reviews suggested the degree lower bound and the sharp reporting probability. The author verified the final statements and proofs.
+The author chose the problem, set the scope of the claims, decided which results to keep and how to present them, and takes responsibility for the manuscript. OpenAI Codex was used as a research and writing assistant in working out the examples and proofs, comparing the results with the literature, and drafting and polishing the text and figure. Model-based reviews suggested the degree lower bound and the sharp reporting probability.
 
 \bibliography{references}
 \appendix
@@ -158,13 +167,7 @@ Suppose \(L=U(e-)<U(e)\). A pair of cost \(L\) spans exactly \(2e\). For \(L\le 
 For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels: \(L=R(b)\) and \(U(e)=J(b)\). At each fixed precision the nearest decimal to \(b\) has positive distance. Below that much slack every displayed value misses a contact and scores at most \(L\). For each \(t<L\), some finite decimal covers \(K_t\) even at zero slack, giving the matching lower limit. In the reverse order, fix \(\rho>0\). A sufficiently fine decimal lies within \(\rho\) of \(b\) and covers its whole original band. The refined value is between \(U(e)\) and \(U(e+\rho)\); right continuity gives the second limit. Both inner limits exist by monotonicity. In Figure~\ref{fig:band}, these levels are the contact cost \(r^2/2\) and the crossing cost \(s^2/2\).
 
 \section{Appendix B. A Format for Unknown Sensors}
-\begin{theorem}[Sharp degree for strong separation]\label{thm:cubic}
-\(P\) is the smallest set of extra reports that preserves the full value for every Gaussian mean polynomial with rational coefficients. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
-\[
-       J(a)\ge1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
-\]
-If \(a\) has a strictly wrong state, no sequence of means of degree at most two can achieve these bounds as \(\eta\downarrow0\).
-\end{theorem}
+Proof of Theorem~\ref{thm:cubic}.
 
 \begin{proof}
 Choose a local maximum \(v\) at the upper edge of \(a\)'s band and a local minimum \(w\) at its lower edge. Near each of \(v,w\) the report is valid. It is also strictly valid at \(u\) since \(a\) is irrational and \(A\) has rational endpoints. The closure \(F\) of the strictly wrong states misses all three points. The cubic \((x-u)(x-v)(x-w)\) can therefore be scaled by a positive integer to have magnitude greater than two on \(F\). If \(F\) is empty this condition is vacuous. Replace \(v,w\) in the factors by nearby rationals. By uniform convergence the resulting rational cubic \(g\) can satisfy both \(|g|>\sqrt{2}\) on \(F\) and \(|g(v)|,|g(w)|<\sqrt{2\eta}\), with \(g(u)=0\). This gives the two asserted bounds, since any other report fails at \(v\) or \(w\). Omitting \(a\) can therefore cost value even if all other real reports are allowed. Keeping \(P\) suffices by Theorem~\ref{thm:fixed}.
@@ -180,7 +183,7 @@ where \(L_v,L_w\) are the Lagrange basis polynomials for these nodes. Both edge 
 The degree threshold concerns arbitrarily strong separation with unrestricted coefficients and a fixed target, tolerance and omitted report. The direct-observation example gives a strict loss with a linear mean.
 
 \section{Appendix C. A Family with Exact Contact}
-Return to direct observations \(g(x)=x\). Write the target as its even and odd parts \(E+O\) and replace it by \(aE+O\), for any rational \(0<a\le1\), at tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
+For a paired maximum \(h\) and minimum \(\ell\), the prescribed gap must equal \(2\eps\) and the sum \(h+\ell\) must be irrational. In Figure~\ref{fig:band}, the odd part takes the rational values \(\pm1\) at the contacts while the even part takes the same irrational value \(b\). Return to direct observations \(g(x)=x\). Write the target as its even and odd parts \(E+O\) and replace it by \(aE+O\), for any rational \(0<a\le1\), at tolerance one. At \(\pm r\) the new values are \(ab\pm1\). Their only common report \(ab\) is irrational, so rational reports still score at most \(r^2/2\). On \([-s,s]\), the centered target is
 \[
      a(f-b)+(1-a)O .
 \]
