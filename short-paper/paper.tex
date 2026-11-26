@@ -18,10 +18,11 @@
 \aistatsauthor{Ruize Sun}
 \aistatsaddress{}]
 \begin{abstract}
-How many decimal places suffice to report a target within a prescribed tolerance? Even with direct Gaussian observations, every decimal precision can miss the same optimal answer. In our example its information value is about \(0.485\), while the supremum over all rational reports is about \(0.315\). Two states accept just one common report. Giving their bands any positive slack admits a decimal, so refining the display and tightening the tolerance have different limiting values. We give an exact criterion for a known sensor and show that, on a display restricted to tenths, the loss exceeds \(31\%\) across simultaneous perturbations of the target, sensor and tolerance.
+A decision rule observes a noisy state and must report a number within a prescribed tolerance. When should its output format reserve a symbol for one exact answer? We give a test for a known sensor that identifies the answer and the exact loss from omitting it. In a direct Gaussian experiment, every decimal precision misses the same answer: its information value is about \(0.485\), versus at most \(0.315\) for any rational report. On a tenths display, more than \(31\%\) of the information value is lost even as the target, tolerance and sensor vary. With a different sensor and a uniform \(5\%\) bound on wrong reports, the same symbol raises the attainable probability of reporting at the reference state from \(10\%\) to at least \(95\%\) given enough samples.
 \end{abstract}
 
-\section{Which limit comes first?}
+\section{What should the receiver be able to read?}
+A reporting interface can accept decimals to any chosen precision. It can also reserve one symbol whose meaning the sender and receiver agree on in advance. Is another decimal place as good as that symbol? Consider an interface in which \texttt{B} denotes the unique real root of \(256b^3=27\). The receiver evaluates correctness at that exact number; decoding \texttt{B} to the decimal \(0.472\) would implement a different interface.
 Two possible states in Figure~\ref{fig:band} have target values \(b-1\) and \(b+1\), where \(b\) is irrational. Which decimal can be within one unit of both? The two acceptance intervals meet only at \(b\). Allow an extra \(\rho>0\) and their intersection opens to \([b-\rho,b+\rho]\). A sufficiently fine decimal now fits.
 
 To see what that one answer is worth, observe \(Y\sim N(x,1)\) at reference mean zero. A report's score is the cost of its cheapest strictly wrong rival. Let \(W_m(\rho)\) be the best score with \(m\) decimal places (grid \(10^{-m}\mathbb Z\)) and tolerance \(1+\rho\). For this target,
@@ -40,7 +41,7 @@ At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct w
  J(a)=\inf_{|f(x)-a|>\eps}p(x),\qquad
  V(S)=\sup_{a\in S}J(a).
 \]
-A higher score means that even the cheapest rival is harder to distinguish. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
+A higher score means that every strictly wrong rival is better separated from the reference. Changing the allowed reports changes which states are rivals; it leaves the observation laws fixed. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
 
 \begin{figure}[!h]
 \centering
@@ -80,6 +81,8 @@ Each minimum includes crossings as well as touches. Moving the report down expos
              V(D)=V(A\setminus\{a\})=R(a).
 \]
 \end{theorem}
+
+For a designer starting with rational reports, the decision is binary. If a candidate passes the strict test, add a symbol decoding to that candidate: it alone recovers the full value. If none passes, the rational format already has the full supremum. The test uses the specified target, reference and sensor before any observation is taken.
 
 \begin{proof}
 At cost \(t\ge0\), collect the states \(K_t=\{x:p(x)\le t\}\) that could cheaply refute a report. This compact set contains \(u\). Let \(h_t,\ell_t\) be its largest and smallest target values. The reports correct on all these states form the interval
