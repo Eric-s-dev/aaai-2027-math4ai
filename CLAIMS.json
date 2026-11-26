@@ -1,0 +1,38 @@
+{
+  "scope": "AAAI 2027 MATH4AI workshop short paper. Gaussian observations, scalar reports, closed tolerance.",
+  "submission_status": "draft",
+  "claims": [
+    {
+      "id": "fixed-sensor",
+      "location": "Theorem 1",
+      "claim": "A strict loss over rational reports occurs exactly at a passing irrational midpoint. The rational value is R(a); the full value is J(a)."
+    },
+    {
+      "id": "universal-format",
+      "location": "Theorem 2; Appendix B",
+      "claim": "P is the minimal supplement to the rationals for every Gaussian sensor with rational polynomial mean. Cubics suffice for arbitrary strong separation; quadratics cannot do so when a wrong state exists."
+    },
+    {
+      "id": "direct",
+      "location": "One Target, Two Calibration Decisions; Appendix A",
+      "claim": "For direct observation R=r^2/2 and J=s^2/2. Tightening and refining in opposite orders recover these distinct values."
+    },
+    {
+      "id": "sequential",
+      "location": "Proposition 1; Appendix D of author-review version only",
+      "claim": "For R>0, reference liminf E[tau]/log(1/delta) >= 1/R without a. An upper rule with a attains limsup <= 1/J. The direct-example ratio of bounds is s^2/r^2 = 1.538742 (rounded).",
+      "scope": "Uniform wrong-report control. General rules may not terminate off reference. Direct example admits all-state a.s. termination.",
+      "status": "Model-checked; author line-by-line review pending."
+    },
+    {
+      "id": "tenths",
+      "location": "If the receiver accepts only tenths",
+      "claim": "Greater than 31% information-value loss versus the same perturbed problem with real reports for the specified uniform target, sensor and tolerance perturbations."
+    },
+    {
+      "id": "abstention",
+      "location": "What Does the Format Cost After Sampling?",
+      "claim": "With the distinct noninjective sensor and uniform 5% wrong-report budget, omission caps reference reporting at 10%; two samples with the symbol give 2 Phi(2)-1."
+    }
+  ]
+}

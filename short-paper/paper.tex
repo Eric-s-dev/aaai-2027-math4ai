@@ -11,6 +11,7 @@
 \pdfinfo{/TemplateVersion (2027.2)}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{tikz}
+\usepackage{flafter}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newif\ifsequential
@@ -35,6 +36,13 @@ With a different sensor, omitting it caps reporting at the reference at \(10\%\)
 On a tenths display the information loss exceeds \(31\%\) even under simultaneous perturbations of target, sensor and tolerance. For a known sensor we identify the exact report to retain, if any. For a fixed target, reference and tolerance, a finite list works for all polynomial calibrations. Cubic sensors already make each entry necessary.
 \end{abstract}
 
+
+
+\section{What Should the Receiver Be Able to Read?}
+Suppose two possible states require reports within one unit of \(b-1\) and \(b+1\), respectively, where \(b\) is irrational. Their acceptance intervals are \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). No number of decimal places suffices. Yet with any extra tolerance \(\rho>0\), a sufficiently fine decimal fits in \([b-\rho,b+\rho]\).
+
+A designer has two choices: add decimal places, or reserve one symbol. In Figure~\ref{fig:band}, the receiver can decode \texttt{B} as the unique real root of \(256b^3=27\). Both parties use that exact value in the tolerance test. Decoding \texttt{B} as \(0.472\), for example, would already lose the upper contact.
+
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=2.72cm,y=1.54cm,font=\small]
@@ -55,11 +63,6 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \caption{The target touches the band centered at \(b\) twice before leaving it. With \(Y\sim N(x,1)\) and reference zero, the first strictly wrong states for \(b\) lie just beyond \(s\). Lowering the band excludes \(r\); raising it excludes \(-r\). The two distances from zero, \(r\) and \(s\), give the two information values \(r^2/2\) and \(s^2/2\).}
 \label{fig:band}
 \end{figure}
-
-\section{What Should the Receiver Be Able to Read?}
-Suppose two possible states require reports within one unit of \(b-1\) and \(b+1\), respectively, where \(b\) is irrational. Their acceptance intervals are \([b-2,b]\) and \([b,b+2]\). Their only common answer is \(b\). No number of decimal places suffices. Yet with any extra tolerance \(\rho>0\), a sufficiently fine decimal fits in \([b-\rho,b+\rho]\).
-
-A designer has two choices: add decimal places, or reserve one symbol. In Figure~\ref{fig:band}, the receiver can decode \texttt{B} as the unique real root of \(256b^3=27\). Both parties use that exact value in the tolerance test. Decoding \texttt{B} as \(0.472\), for example, would already lose the upper contact.
 
 To see what one answer is worth, observe \(Y\sim N(x,1)\) and take zero as the reference state. Score each report by the least divergence \(x^2/2\) among states where it would be wrong. Let \(W_m(\rho)\) be the best score with \(m\) decimal places (grid \(10^{-m}\mathbb Z\)) and tolerance \(1+\rho\). For this target,
 \begin{align*}

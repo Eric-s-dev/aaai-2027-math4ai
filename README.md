@@ -4,12 +4,12 @@
 
 **Target:** short paper for the second MATH4AI Workshop at AAAI-27, *Foretelling the Future of AI through Mathematical Foundations — From Learning Architectures to Trustworthy Agents*. This project is in preparation for submission.
 
-- [AAAI-format manuscript](short-paper/one-bad-tolerance.pdf) and [LaTeX source](short-paper/paper.tex). The complete PDF is four pages. The main text ends on page 3, followed by the references and three proof appendices. Build from `short-paper/` with `latexmk -pdf paper.tex` and the bundled [official AAAI-27 style and bibliography files](https://aaai.org/authorkit27/).
-- [Two-page display-design supplement](short-paper/supplement/display.pdf) and [source](short-paper/supplement/display.tex).
-- [MATH4AI revision brief and venue requirements](RESEARCH_PLAN_zh.md).
-- [Earlier research plan](AISTATS_PLAN_2026-11-24_zh.md), [source result index](RESULTS_zh.md) and [proof audits](audits/).
+- [Optimized author-review PDF](short-paper/one-bad-tolerance.pdf) and [source](short-paper/paper.tex). The main text and disclosure end on page 3; the complete file is five pages including references and Appendices A–D. Proposition 1 and Appendix D await the author's line-by-line check.
+- [Four-page PDF without the pending sequential result](short-paper/without-sequential.pdf) and [source wrapper](short-paper/without-sequential.tex). This version uses the same source and excludes the 53% claim and Appendix D. Both drafts use the [AAAI-27 author kit](https://aaai.org/authorkit27/). Run `latexmk -pdf paper.tex` or `latexmk -pdf without-sequential.tex` from `short-paper/`.
+- [New proof, source and numerical checks](audits/WORKSHOP_REVISION_2026-11-26.md), [claim ledger](CLAIMS.json) and [display-design supplement](short-paper/supplement/display.pdf).
+- [MATH4AI revision brief](RESEARCH_PLAN_zh.md), [earlier research plan](AISTATS_PLAN_2026-11-24_zh.md), [historical results](RESULTS_zh.md) and [prior audits](audits/).
 
-The fixed-sensor test identifies when the receiver should reserve a symbol with an exact decoding. One experiment measures the worst-rival information lost on a tenths display. A separate experiment measures reporting under a uniform 5% error budget. Without the symbol the reference reporting probability is at most 10% for every sample size. With the symbol two observations give 95.45%.
+A dense set of reports preserves the best covering radius. At a fixed tolerance, it can lose information even with a sensor that distinguishes every state. For the direct Gaussian example, any format omitting one irrational midpoint has a reference sample-size coefficient at least 1.5387 times an attainable coefficient when the midpoint is available. The tenths example bounds the information loss under perturbations. With a different sensor, the reference reporting ceiling is 10% without that symbol and two observations give 95.45% with it, under the same uniform 5% error budget. The fixed-sensor criterion and the smallest cross-sensor list specify what to encode.
 
 The [original research repository](https://github.com/sunruize93-cmyk/joint-answer-allocation-theory/tree/d363cb3e755bb18dc9064473c2f7dba41ddb379f) preserves the wider theory audit and the history before the workshop became a standalone project.
 
