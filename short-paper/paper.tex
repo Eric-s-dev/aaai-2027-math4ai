@@ -23,12 +23,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A decision rule observes a noisy state and must report a number within a prescribed tolerance. When should its output format reserve a symbol for one exact answer? We give a test for a known sensor that identifies the answer and the exact loss from omitting it. In a direct Gaussian experiment, every decimal precision misses the same answer: its information value is about \(0.485\), versus at most \(0.315\) for any rational report. On a tenths display, more than \(31\%\) of the information value is lost even as the target, tolerance and sensor vary. With a different sensor and a uniform \(5\%\) bound on wrong reports, the same symbol raises the attainable probability of reporting at the reference state from \(10\%\) to at least \(95\%\) given enough samples.
+A decision rule observes a noisy state and must report a number within a prescribed tolerance. When should its output format reserve a symbol for one exact answer? We give a test for a known sensor that identifies the answer and the exact loss from omitting it. In a direct Gaussian experiment, every decimal precision misses the same answer: its information value is about \(0.485\), versus at most \(0.315\) for any rational report. On a tenths display, more than \(31\%\) of the information value is lost even as the target, tolerance and sensor vary. With a different sensor and a uniform \(5\%\) bound on wrong reports, the same symbol raises the attainable probability of reporting at the reference state from \(10\%\) to at least \(95\%\) with just two observations.
 \end{abstract}
 
 \section{What should the receiver be able to read?}
-A reporting interface can accept decimals to any chosen precision. It can also reserve one symbol whose meaning the sender and receiver agree on in advance. Is another decimal place as good as that symbol? Consider an interface in which \texttt{B} denotes the unique real root of \(256b^3=27\). The receiver evaluates correctness at that exact number; decoding \texttt{B} to the decimal \(0.472\) would implement a different interface.
-Two possible states in Figure~\ref{fig:band} have target values \(b-1\) and \(b+1\), where \(b\) is irrational. Which decimal can be within one unit of both? The two acceptance intervals meet only at \(b\). Allow an extra \(\rho>0\) and their intersection opens to \([b-\rho,b+\rho]\). A sufficiently fine decimal now fits.
+Suppose two possible states require reports within one unit of \(b-1\) and \(b+1\), respectively, where \(b\) is irrational. The first state accepts reports up to \(b\); the second accepts reports from \(b\) upwards. Their only common answer is \(b\). No number of decimal places suffices. Yet with any extra tolerance \(\rho>0\), a sufficiently fine decimal fits in \([b-\rho,b+\rho]\).
+
+A designer has two choices: add decimal places, or reserve one symbol. In Figure~\ref{fig:band}, the receiver can decode \texttt{B} as the unique real root of \(256b^3=27\). It must use that value when applying the tolerance test. Decoding \texttt{B} as \(0.472\), for example, would already lose the upper contact.
 
 To see what that one answer is worth, observe \(Y\sim N(x,1)\) at reference mean zero. A report's score is the cost of its cheapest strictly wrong rival. Let \(W_m(\rho)\) be the best score with \(m\) decimal places (grid \(10^{-m}\mathbb Z\)) and tolerance \(1+\rho\). For this target,
 \begin{align*}
@@ -45,7 +46,7 @@ At state \(x\in I=[-1,1]\) we observe \(N(g(x),1)\). A report \(a\) is correct w
  J(a)=\inf_{|f(x)-a|>\eps}p(x),\qquad
  V(S)=\sup_{a\in S}J(a).
 \]
-A higher score means that every strictly wrong rival is better separated from the reference. Changing the allowed reports changes which states are rivals; it leaves the observation laws fixed. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
+A higher score means that every strictly wrong rival is better separated from the reference. The observation laws are fixed. A different report can have different rivals. An everywhere-correct report scores \(+\infty\). We compare all acceptable real reports with \(D=A\cap\Q\), which even allows exact fractions.
 
 \begin{figure}[t]
 \centering
@@ -69,17 +70,17 @@ plot ({\x},{\x*\x*(1-(\x)^6)+(\x)^3*(3-4*(\x)^6)});
 \end{figure}
 
 \section{A test for a known sensor}
-Assume \(f\) is a nonconstant rational polynomial, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
+Assume \(f\) is a nonconstant polynomial with rational coefficients, \(u\in I\cap\Q\), \(\eps\in\Q\) is positive, and \(p\) is continuous and nonnegative with \(p(u)=0\). The Gaussian model is one such cost.
 
 Which reports could play the role of \(b\)? Form a list \(P\) from the target. For each local maximum value \(h\), look for a local minimum value \(\ell=h-2\eps\). Include their midpoint \(a=h-\eps\) if it is irrational and belongs to \(A\). Count one-sided extrema at the endpoints. A degree-\(d\) target has at most \(d+1\) locations to inspect. For each listed \(a\), find the least cost on each band edge and keep the larger of the two:
 \[
  c_\pm(a)=\min_{f(x)=a\pm\eps}p(x),\quad
  R(a)=\max\{c_+(a),c_-(a)\}.
 \]
-Each minimum includes crossings as well as touches. Moving the report down exposes the upper edge; moving it up exposes the lower. The better direction explains the maximum in \(R\).
+Each minimum includes crossings as well as touches. Moving the report down exposes the upper edge. Moving it up exposes the lower. The better direction explains the maximum in \(R\).
 
 \begin{theorem}[Fixed-sensor criterion]\label{thm:fixed}
-\(V(D)<V(A)\) if and only if some \(a\in P\) satisfies \(R(a)<J(a)\). This \(a\) is unique. Keeping it gives \(V(A)=J(a)\). Omitting it leaves
+\(V(D)<V(A)\) if and only if some \(a\in P\) satisfies \(R(a)<J(a)\). When the strict inequality holds, the passing candidate is unique. Keeping it gives \(V(A)=J(a)\). Omitting it leaves
 \[
              V(D)=V(A\setminus\{a\})=R(a).
 \]
@@ -99,7 +100,7 @@ Suppose \(V(D)<V(A)\). Choose \(a\) scoring above \(V(D)\) and any finite \(V(D)
 Conversely, suppose \(R(a)<J(a)\). Every report below \(a\) fails at the cheapest upper contact, and every report above \(a\) fails at the cheapest lower contact. Hence all other scores are at most \(R(a)\). For any \(0\le t<R(a)\), at least one edge is absent from \(K_t\), and the band centered at \(a\) covers \(K_t\). This makes \(B_t\) an interval of positive length. Some rational report in it scores at least \(t\). Hence \(V(D)=R(a)\), also when \(R(a)=0\) by nonnegativity. Only \(a\) can exceed this value.
 \end{proof}
 
-The interval \(B_t\) also gives the connection to optimal recovery. Its feasibility asks whether half the span of \(f(K_t)\) fits within the prescribed radius; optimal recovery relates estimation to hard pairs of states \citep{donoho}, and restricted-center recovery optimizes a covering radius \citep{paruchuri}. Here the radius is fixed while the cost threshold moves. The gap is the length of the cost interval over which just one unavailable center works.
+The smallest radius covering \(f(K_t)\) is half its span. Optimal recovery relates estimation to hard pairs of states \citep{donoho}, and restricted-center recovery optimizes a covering radius \citep{paruchuri}. Here the radius is fixed while the cost threshold moves. The gap is the length of the cost interval over which just one unavailable center works.
 
 \paragraph{If the sensor is chosen later.}
 For one known sensor at most one candidate needs a symbol. A format specified before calibration can reserve the whole finite list \(P\). Every entry is necessary for some rational cubic Gaussian mean: for any \(0<\eta<1\) it can give the omitted candidate score at least one and every other report score at most \(\eta\). A quadratic cannot produce this separation for arbitrarily small \(\eta\) when the candidate has a wrong state. The appendix gives the construction and degree bound.
@@ -120,11 +121,11 @@ For \(g(x)=x\), cost increases with distance from zero. The upper and lower edge
 At costs below \(r^2/2\) the target span is less than two. At \(r^2/2\) the two contacts make it exactly two. It exceeds two just beyond \(s^2/2\). These are the thresholds in the opening limits.
 
 \paragraph{Changing the calibration.}
-Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. What changes is the relative cost of the two states on the lower edge.
+Keep the same target and use the strictly increasing mean \(g(x)=x-x^2/2\). Now \(|g(-r)|=r+r^2/2>1\), while \(0<g(r)<g(s)<1/2\). The cheapest lower-edge state is \(s\), also the limit of the strictly wrong states. Thus \(c_-(b)=J(b)=g(s)^2/2\) and \(R(b)=J(b)\). The only candidate fails the strict test, so \(V(D)=V(A)\). Both sensors distinguish every pair of states. The same target therefore calls for a reserved symbol under the first calibration alone.
 
 
 \paragraph{If the receiver accepts only tenths.}
-For a display restricted to tenths, the two edges can move independently. First take the original target and a fixed display \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). For \(\rho<d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(r^2/2\). At \(d\), a nearest value covers the entire old band and scores at least \(s^2/2\).
+How much slack would make a decimal an adequate substitute? Take the original target and a closed display set \(G\) missing \(b\). With slack \(\rho\), the reports that cover both contacts form exactly \([b-\rho,b+\rho]\). For \(\rho<d=\min_{q\in G}|q-b|\), every displayed report still scores at most \(r^2/2\). At \(d\), a nearest value covers the entire old band and scores at least \(s^2/2\).
 For tenths, \(d=0.5-b\simeq0.02753\). Suppose the target changes by at most \(0.005\) uniformly and the tolerance is anywhere in \([1.01,1.02]\). The center \(b\) still covers \([-s,s]\). Each tenth still fails at \(r\) or \(-r\): its error there is at least \(1+d-0.005>1.02\). Even if the sensor also changes, with \(|g(x)-g(0)-x|\le0.01\) throughout, the relative information loss exceeds
 \[
   1-\left(\frac{0.794+0.01}{0.984-0.01}\right)^2 > 31\% ,
@@ -132,12 +133,12 @@ For tenths, \(d=0.5-b\simeq0.02753\). Suppose the target changes by at most \(0.
 since \(r<0.794\) and \(s>0.984\). This is a loss relative to the best real report for the \emph{same perturbed problem}. Losing value over all rationals requires exact contact. On a fixed grid, the distance to the nearest grid point gives both contacts room to move.
 
 \section{When does the symbol let a rule report?}
-The preceding percentages compare information values. To measure an observable decision, give the rule \(n\) independent samples and two actions: issue a report or abstain. We ask how often it can issue a report at zero, subject to a bound on wrong reports at \emph{every} state.
+What can the receiver actually do with the extra symbol? Give the rule \(n\) independent samples and two actions: issue a report or abstain. We ask how often it can issue a report at zero, subject to a bound on wrong reports at \emph{every} state.
 Choose \(g(x)=x(1-4x^6)\) in Figure~\ref{fig:band}. The contacts \(\pm r\) and the reference now have identical laws. Bound the unconditional probability of issuing a wrong report by \(\delta\le1/2\). Reports below \(b\) are wrong at \(r\); reports above it are wrong at \(-r\). Each event has probability at most \(\delta\) at zero. Omitting \(b\) thus bounds the reporting probability at the reference by \(2\delta\) for every sample size. To attain the cap, issue \(0\) and \(1\) with probability \(\delta\) each, otherwise abstain. Their bands \([-1,1]\) and \([0,2]\) together cover the target range, so at most one choice is wrong at any state.
 
-With \(b\) available, \(\gamma=J(b)>0\) since \([s,1]\) misses the zeros of \(g\). Issue \(b\) if \(|\bar Y|\le\sqrt{\gamma/2}\), otherwise abstain. Every wrong mean has magnitude at least \(\sqrt{2\gamma}\). Gaussian tails bound wrong reporting by \(e^{-n\gamma/4}\) and reference abstention by \(2e^{-n\gamma/4}\). At 5\% error, keeping \(b\) raises reporting at zero from a ceiling of \(0.10\) to at least \(0.95\) once \(n\ge(4/\gamma)\log 40\).
+With \texttt{B} available, take two observations. Issue \texttt{B} when \(|\sqrt{2}\,\bar Y|\le2\), and otherwise abstain. At zero, \(\sqrt{2}\,\bar Y\) is standard normal, so the reporting probability is \(2\Phi(2)-1>0.95\). A wrong state for \texttt{B} has \(x>s>0.984\). There \(|g(x)|=x(4x^6-1)\) increases with \(x\), so the standardized mean has magnitude greater than \(3.66\). Entering the reporting interval from either side requires a normal fluctuation of at least \(1.66\) toward zero. The probability of a wrong report is thus at most \(\Phi(-1.66)<0.05\) at every state. Here \(\Phi\) is the standard normal distribution function.
 
-In this experiment a finer decimal cannot raise the ceiling, even with unlimited samples: the three states generate the same data. The reserved symbol works because it is the only report correct at all three. In the direct-observation experiment the states are distinguishable; reserving the same symbol there increases the divergence to the nearest wrong rival.
+At the same 5\% error budget the best rule without the symbol reports at most one time in ten, however long it observes. With the symbol, two observations suffice to report more than nineteen times in twenty at the reference. The designer can identify that symbol before collecting data: its decoding is the only point shared by the two contact bands.
 
 \section*{AI Use Statement}
 OpenAI Codex assisted with the examples, proofs, literature comparison, manuscript and figure. Model reviewers suggested the degree lower bound and the sharp reporting probability, and checked the tolerance argument.
@@ -158,7 +159,7 @@ For the exceptional report, Theorem~\ref{thm:fixed} thus identifies both levels:
 
 \section{A format for unknown sensors}
 \begin{theorem}[Sharp degree for strong separation]\label{thm:cubic}
-\(P\) is the smallest set of extra reports that preserves the full value for every rational polynomial Gaussian mean. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
+\(P\) is the smallest set of extra reports that preserves the full value for every Gaussian mean polynomial with rational coefficients. For every \(a\in P\) and \(0<\eta<1\), a rational cubic mean achieves
 \[
        J(a)\ge1,\qquad \sup_{z\in A\setminus\{a\}}J(z)\le\eta .
 \]
