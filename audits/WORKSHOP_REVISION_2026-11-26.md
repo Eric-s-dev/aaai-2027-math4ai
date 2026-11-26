@@ -1,6 +1,6 @@
 # Fixed tolerance, dense formats and reference sample size
 
-This is an internal audit of the revision after the university-email update. The mathematical review and the finite simulation below were performed by a model. The new sequential proposition and Appendix D await the author's line-by-line review. The companion PDF omits both. Neither PDF has been submitted.
+This internal audit documents model-assisted mathematical checks and a finite simulation. The first author subsequently confirmed reviewing Proposition 1 and Appendix D. Both appear in the [submitted manuscript](../short-paper/one-bad-tolerance.pdf).
 
 ## Sources and scope
 
@@ -9,7 +9,7 @@ This is an internal audit of the revision after the university-email update. The
 - A fresh model reader received the mathematical statement without the conversation history. It checked scalar optimal recovery, restricted centers, uncertainty budgets, generalized inverses and Poiani et al. The classical midpoint, inverse plateau interpretation and set-containment optimization all have antecedents. Within this targeted search the reader found no explicit prior theorem identifying the best remaining score with the larger of the two cheapest edge costs after a dense format omits the unique center. This is a short geometric consequence; it does not establish priority. [Uncertainty budgets, Eqs. (5)–(6)](https://web.mit.edu/~jaillet/www/general/jjns-ijoo-22.pdf#page=4) · [Generalized inverses](https://people.math.ethz.ch/~embrecht/ftp/generalized_inverse_springer.pdf)
 - Poiani, Bernasconi and Celli, Appendix F.1, show a finite-net penalty and an identifiability failure after discretization. Their full-version Assumption 3 is a separate uniform requirement. For rational centers tending to b, any ball containing b has common-alternative cost at least J(b), even if the set of common alternatives is empty (cost infinity). The centers themselves score at most R(b). This excludes the regularity premise in the direct example. We make no claim about the validity of the sequential theorems under their stated assumptions. [PMLR record](https://proceedings.mlr.press/v300/poiani26a.html) · [Full-version assumptions](https://arxiv.org/html/2505.22473v2#S3) · [Appendix F.1](https://arxiv.org/html/2505.22473v2#A6.SS1)
 
-## Appendix D for the author's check
+## Appendix D proof checks
 
 1. The Gaussian sensor and the error budget are the same in the two formats. An infinite stopping time counts as infinite in the reference expectation. On each side of the omitted midpoint, every report is strictly wrong at the indicated contact, including reports that also fail at the reference.
 2. At a bounded horizon N, summing stopped likelihood identities on the event E yields P_u(E, τ≤N, Zτ≥−(1−η)L) ≤ exp((1−η)L)P_v(E) ≤ δ^η. The sum avoids an assumption of uniform integrability at an unbounded stopping time.

@@ -1,6 +1,7 @@
 {
   "scope": "AAAI 2027 MATH4AI workshop short paper. Gaussian observations, scalar reports, closed tolerance.",
-  "submission_status": "draft",
+  "submission_status": "submitted",
+  "submission_url": "https://openreview.net/forum?id=ZZDCPEIPrN",
   "claims": [
     {
       "id": "fixed-sensor",
@@ -19,10 +20,10 @@
     },
     {
       "id": "sequential",
-      "location": "Proposition 1; Appendix D of author-review version only",
+      "location": "Proposition 1; Appendix D",
       "claim": "For R>0, reference liminf E[tau]/log(1/delta) >= 1/R without a. An upper rule with a attains limsup <= 1/J. The direct-example ratio of bounds is s^2/r^2 = 1.538742 (rounded).",
       "scope": "Uniform wrong-report control. General rules may not terminate off reference. Direct example admits all-state a.s. termination.",
-      "status": "Model-checked; author line-by-line review pending."
+      "status": "Model-checked and reviewed by the first author before submission."
     },
     {
       "id": "tenths",

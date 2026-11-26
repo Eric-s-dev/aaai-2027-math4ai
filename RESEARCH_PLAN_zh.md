@@ -2,6 +2,8 @@
 
 2026-11-26 · Ruize Sun · *Which Answers Must Be Kept Exactly?*
 
+本文记录改投 AAAI 时的修改建议。最终作者名单、稿件和投稿状态见[项目首页](README.md)。
+
 ## 投稿目标
 
 AAAI-27 第二届 MATH4AI workshop，四页 short paper。主办方把不确定性和决策的数学基础列在 Mathematical Foundations of AI Agents 方向下。短文正文至多四页，参考文献和附录另计，使用 AAAI 格式、单盲评审、非归档；录用稿在 workshop 网站展示。CFP 延期至 12 月 1 日；OpenReview 的正式截止字段为韩国时间 12 月 2 日 21:00。[正式征稿](https://sites.google.com/view/math4aiworkshop2027/call-of-papers) · [投稿入口](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI)
@@ -15,5 +17,3 @@ AAAI-27 第二届 MATH4AI workshop，四页 short paper。主办方把不确定�
 3. **让有限样本段承担当场能讲清的决策后果。** 在允许弃答的单独例子里，要求每个状态报错概率至多 5%，衡量参考状态下的报数概率。遗漏中点时上限 10%；允许中点且样本充分时可达至少 95%。这部分用到了相同观测律。首页的 0.315 与 0.485 来自单射直测例。给这两个例子保留不同的限定。
 4. **腾出版面。** 正文保留三种扰动同时发生时一位小数显示仍损失超过 31% 的同规格比较。三行验收表可以整体转入现有附录。若 AAAI 样式下正文超四页，保留三次锐性的定理陈述，将插值下界的证明细节放入附录。
 5. **投稿版排版。** 现有 PDF 为 AISTATS 阅读稿。正式版使用 AAAI-27 Author Kit，按单盲要求列作者与真实单位信息。迁移后重新检查图、公式与四页正文边界。[AAAI-27 workshop 与 Author Kit](https://aaai.org/conference/aaai/aaai-27/workshop-program/)
-
-以上是面向作者的改稿意见。此前的 AISTATS 方案与结果可由[项目索引](README.md)进入。
